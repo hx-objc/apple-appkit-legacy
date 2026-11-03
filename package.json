@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@hx-objc/apple-appkit": "github:hx-objc/apple-appkit"
+  },
+  "description": "Haxe externs for hxmc: macOS's legacy APIs: OpenGL, QuickDraw, Tcl, Ruby and other frameworks gone in all but name, and classes deprecated as a whole.",
+  "haxe": {
+    "classPath": "src",
+    "name": "apple-appkit-legacy"
+  },
+  "license": "MIT",
+  "name": "@hx-objc/apple-appkit-legacy",
+  "repository": "github:hx-objc/apple-appkit-legacy",
+  "version": "0.1.0"
+}
