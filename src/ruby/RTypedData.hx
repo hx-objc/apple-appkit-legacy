@@ -9,6 +9,7 @@ import hxmc.unsafe.Ptr;
 	public var type : Ptr;
 	public var typed_flag : I64;
 	public var data : Ptr;
+	@:hxmc.unsafe
 	public inline function new(basic:RBasic, type:Ptr, typed_flag:I64, data:Ptr) {
 		this.basic = basic;
 		this.type = type;

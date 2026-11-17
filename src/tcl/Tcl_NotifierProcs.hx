@@ -12,6 +12,7 @@ import hxmc.unsafe.Ptr;
 	public var finalizeNotifierProc : Ptr;
 	public var alertNotifierProc : Ptr;
 	public var serviceModeHookProc : Ptr;
+	@:hxmc.unsafe
 	public inline function new(setTimerProc:Ptr, waitForEventProc:Ptr, createFileHandlerProc:Ptr, deleteFileHandlerProc:Ptr, initNotifierProc:Ptr, finalizeNotifierProc:Ptr, alertNotifierProc:Ptr, serviceModeHookProc:Ptr) {
 		this.setTimerProc = setTimerProc;
 		this.waitForEventProc = waitForEventProc;

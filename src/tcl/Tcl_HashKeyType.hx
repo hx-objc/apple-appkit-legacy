@@ -10,6 +10,7 @@ import hxmc.unsafe.Ptr;
 	public var compareKeysProc : Ptr;
 	public var allocEntryProc : Ptr;
 	public var freeEntryProc : Ptr;
+	@:hxmc.unsafe
 	public inline function new(version:Int, flags:Int, hashKeyProc:Ptr, compareKeysProc:Ptr, allocEntryProc:Ptr, freeEntryProc:Ptr) {
 		this.version = version;
 		this.flags = flags;

@@ -16,6 +16,7 @@ import hxmc.unsafe.UInt8;
 	public var entries_start : I64;
 	public var entries_bound : I64;
 	public var entries : Ptr;
+	@:hxmc.unsafe
 	public inline function new(entry_power:UInt8, bin_power:UInt8, size_ind:UInt8, rebuilds_num:Int, type:Ptr, num_entries:I64, bins:Ptr, entries_start:I64, entries_bound:I64, entries:Ptr) {
 		this.entry_power = entry_power;
 		this.bin_power = bin_power;

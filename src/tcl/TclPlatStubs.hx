@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var hooks : Ptr;
 	public var tcl_MacOSXOpenBundleResources : Ptr;
 	public var tcl_MacOSXOpenVersionedBundleResources : Ptr;
+	@:hxmc.unsafe
 	public inline function new(magic:Int, hooks:Ptr, tcl_MacOSXOpenBundleResources:Ptr, tcl_MacOSXOpenVersionedBundleResources:Ptr) {
 		this.magic = magic;
 		this.hooks = hooks;

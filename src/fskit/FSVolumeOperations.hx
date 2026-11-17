@@ -5,18 +5,30 @@ import foundation.NSError;
 import hxmc.I64;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeOperations") @:deprecated extern interface FSVolumeOperations extends NSObjectProtocol extends FSVolumeCommonOperations extends FSVolumePathConfOperations {
+@:hxmc.objc("FSVolumeOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeOperations extends NSObjectProtocol extends FSVolumeCommonOperations extends FSVolumePathConfOperations {
+	@:hxmc.available(macos >= 15.4)
 	function activateWithOptions(options:FSTaskOptions, replyHandler:(Null<FSItem>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function deactivateWithOptions(options:FSDeactivateOptions, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function lookupItemNamed(name:FSFileName, inDirectory:FSItem, replyHandler:(Null<FSItem>, Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function createItemNamed(name:FSFileName, type:FSItemType, inDirectory:FSItem, attributes:FSItemSetAttributesRequest, replyHandler:(Null<FSItem>, Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function createSymbolicLinkNamed(name:FSFileName, inDirectory:FSItem, attributes:FSItemSetAttributesRequest, linkContents:FSFileName, replyHandler:(Null<FSItem>, Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function createLinkToItem(item:FSItem, named:FSFileName, inDirectory:FSItem, replyHandler:(Null<FSFileName>, Null<NSError>) -> Void):Void;
 	@:selector("renameItem:inDirectory:named:toNewName:inDirectory:overItem:replyHandler:")
+	@:hxmc.available(macos >= 15.4)
 	function renameItemInDirectoryNamedToNewNameInDirectoryOverItemReplyHandler(item:FSItem, inDirectory:FSItem, named:FSFileName, toNewName:FSFileName, inDirectory_:FSItem, overItem:Null<FSItem>, replyHandler:(Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function removeItem(item:FSItem, named:FSFileName, fromDirectory:FSItem, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function getAttributes(desiredAttributes:FSItemGetAttributesRequest, ofItem:FSItem, replyHandler:(Null<FSItemAttributes>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function setAttributes(newAttributes:FSItemSetAttributesRequest, onItem:FSItem, replyHandler:(Null<FSItemAttributes>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function enumerateDirectory(directory:FSItem, startingAtCookie:I64, verifier:I64, providingAttributes:Null<FSItemGetAttributesRequest>, usingPacker:FSDirectoryEntryPacker, replyHandler:(I64, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function readSymbolicLink(item:FSItem, replyHandler:(Null<FSFileName>, Null<NSError>) -> Void):Void;
 }

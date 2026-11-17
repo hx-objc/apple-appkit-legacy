@@ -5,11 +5,16 @@ import foundation.NSError;
 import hxmc.I64;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeKernelOffloadedIOOperations") @:deprecated extern interface FSVolumeKernelOffloadedIOOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeKernelOffloadedIOOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeKernelOffloadedIOOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	function blockmapFile(file:FSItem, offset:I64, length:I64, flags:FSBlockmapFlags, operationID:I64, packer:FSExtentPacker, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function completeIOForFile(file:FSItem, offset:I64, length:I64, status:NSError, flags:FSCompleteIOFlags, operationID:I64, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function createFileNamed(name:FSFileName, inDirectory:FSItem, attributes:FSItemSetAttributesRequest, packer:FSExtentPacker, replyHandler:(Null<FSItem>, Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function lookupItemNamed(name:FSFileName, inDirectory:FSItem, packer:FSExtentPacker, replyHandler:(Null<FSItem>, Null<FSFileName>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function preallocateSpaceForFile(file:FSItem, atOffset:I64, length:I64, flags:FSPreallocateFlags, packer:FSExtentPacker, replyHandler:(I64, Null<NSError>) -> Void):Void;
 }

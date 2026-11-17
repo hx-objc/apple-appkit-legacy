@@ -8,6 +8,7 @@ import hxmc.unsafe.UInt16;
 	public var Cap : UInt16;
 	public var ConType : UInt16;
 	public var hContainer : Ptr;
+	@:hxmc.unsafe
 	public inline function new(Cap:UInt16, ConType:UInt16, hContainer:Ptr) {
 		this.Cap = Cap;
 		this.ConType = ConType;

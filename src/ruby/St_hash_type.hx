@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class St_hash_type {
 	public var compare : Ptr;
 	public var hash : Ptr;
+	@:hxmc.unsafe
 	public inline function new(compare:Ptr, hash:Ptr) {
 		this.compare = compare;
 		this.hash = hash;

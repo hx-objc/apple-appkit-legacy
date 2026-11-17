@@ -398,14 +398,24 @@ final class ColorSyncDeprecatedConstants {
 	public static inline var cmPrinterDeviceClass : Int = 1886549106;
 	public static inline var cmProofDeviceClass : Int = 1886549350;
 	public static inline var CMBITMAPCALLBACKPROCPTR_DEFINED : Int = 1;
+	@:hxmc.unsafe(gc)
 	public static final kCMPrefsChangedNotification : NSString = cast hxmc.objc.Strings.toNSString("AppleColorSyncPreferencesChangedNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceRegisteredNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceRegisteredNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceUnregisteredNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceUnregisteredNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceOnlineNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceOnlineNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceOfflineNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceOfflineNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceStateNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceStateNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDefaultDeviceNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDefaultDeviceNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDeviceProfilesNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDeviceProfilesNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDefaultDeviceProfileNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDefaultDeviceProfileNotification");
+	@:hxmc.unsafe(gc)
 	public static final kCMDisplayDeviceProfilesNotification : NSString = cast hxmc.objc.Strings.toNSString("CMDisplayDeviceProfilesNotification");
 }

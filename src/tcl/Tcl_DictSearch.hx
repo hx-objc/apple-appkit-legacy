@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var next : Ptr;
 	public var epoch : Int;
 	public var dictionaryPtr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(next:Ptr, epoch:Int, dictionaryPtr:Ptr) {
 		this.next = next;
 		this.epoch = epoch;

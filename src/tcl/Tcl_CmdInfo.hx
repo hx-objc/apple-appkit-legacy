@@ -12,6 +12,7 @@ import hxmc.unsafe.Ptr;
 	public var deleteProc : Ptr;
 	public var deleteData : Ptr;
 	public var namespacePtr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(isNativeObjectProc:Int, objProc:Ptr, objClientData:Ptr, proc:Ptr, clientData:Ptr, deleteProc:Ptr, deleteData:Ptr, namespacePtr:Ptr) {
 		this.isNativeObjectProc = isNativeObjectProc;
 		this.objProc = objProc;

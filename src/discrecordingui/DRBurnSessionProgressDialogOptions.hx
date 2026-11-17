@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var version : Int;
 	public var dialogOptionFlags : Int;
 	public var description : Ptr;
+	@:hxmc.unsafe
 	public inline function new(version:Int, dialogOptionFlags:Int, description:Ptr) {
 		this.version = version;
 		this.dialogOptionFlags = dialogOptionFlags;

@@ -10,6 +10,7 @@ import hxmc.unsafe.Ptr;
 	public var pData : Ptr;
 	public var DataBytes : Int;
 	public var DataBytesXfered : Int;
+	@:hxmc.unsafe
 	public inline function new(pCommand:Ptr, CommandBytes:Int, Direction:Int, pData:Ptr, DataBytes:Int, DataBytesXfered:Int) {
 		this.pCommand = pCommand;
 		this.CommandBytes = CommandBytes;

@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var progressWillBegin : Ptr;
 	public var progressDidFinish : Ptr;
 	public var burnDidFinish : Ptr;
+	@:hxmc.unsafe
 	public inline function new(version:Int, progressWillBegin:Ptr, progressDidFinish:Ptr, burnDidFinish:Ptr) {
 		this.version = version;
 		this.progressWillBegin = progressWillBegin;

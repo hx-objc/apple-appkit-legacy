@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var version : I64;
 	public var retain : Ptr;
 	public var release : Ptr;
+	@:hxmc.unsafe
 	public inline function new(version:I64, retain:Ptr, release:Ptr) {
 		this.version = version;
 		this.retain = retain;

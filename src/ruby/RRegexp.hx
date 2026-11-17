@@ -9,6 +9,7 @@ import hxmc.unsafe.Ptr;
 	public var ptr : Ptr;
 	public var src : I64;
 	public var usecnt : I64;
+	@:hxmc.unsafe
 	public inline function new(basic:RBasic, ptr:Ptr, src:I64, usecnt:I64) {
 		this.basic = basic;
 		this.ptr = ptr;

@@ -21,6 +21,7 @@ import hxmc.unsafe.Ptr;
 	public var wideSeekProc : Ptr;
 	public var threadActionProc : Ptr;
 	public var truncateProc : Ptr;
+	@:hxmc.unsafe
 	public inline function new(typeName:Ptr, version:Ptr, closeProc:Ptr, inputProc:Ptr, outputProc:Ptr, seekProc:Ptr, setOptionProc:Ptr, getOptionProc:Ptr, watchProc:Ptr, getHandleProc:Ptr, close2Proc:Ptr, blockModeProc:Ptr, flushProc:Ptr, handlerProc:Ptr, wideSeekProc:Ptr, threadActionProc:Ptr, truncateProc:Ptr) {
 		this.typeName = typeName;
 		this.version = version;

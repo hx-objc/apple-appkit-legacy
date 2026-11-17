@@ -7,12 +7,18 @@ import foundation.NSError;
 import foundation.NSStringArg;
 import objc.NSObject;
 
-@:hxmc.framework("ReplayKit") @:hxmc.objc @:deprecated extern class RPBroadcastActivityController extends NSObject {
+@:hxmc.framework("ReplayKit") @:hxmc.objc @:deprecated @:hxmc.available(macos >= 11.0) extern class RPBroadcastActivityController extends NSObject {
+	@:hxmc.available(macos >= 11.0)
 	static function alloc():RPBroadcastActivityController;
+	@:hxmc.available(macos >= 11.0)
 	var delegate(get, set) : Null<RPBroadcastActivityControllerDelegate>;
+	@:hxmc.available(macos >= 11.0)
 	function get_delegate():Null<RPBroadcastActivityControllerDelegate>;
+	@:hxmc.available(macos >= 11.0)
 	function set_delegate(v:Null<RPBroadcastActivityControllerDelegate>):Null<RPBroadcastActivityControllerDelegate>;
 	@:deprecated
+	@:hxmc.available(macos >= 11.0)
 	static function showBroadcastPickerAtPoint(point:CGPoint, fromWindow:Null<NSWindow>, preferredExtensionIdentifier:Null<NSStringArg>, completionHandler:(Null<RPBroadcastActivityController>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 11.0)
 	override function init():RPBroadcastActivityController;
 }

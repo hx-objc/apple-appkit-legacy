@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class CMDeviceScope {
 	public var deviceUser : Ptr;
 	public var deviceHost : Ptr;
+	@:hxmc.unsafe
 	public inline function new(deviceUser:Ptr, deviceHost:Ptr) {
 		this.deviceUser = deviceUser;
 		this.deviceHost = deviceHost;

@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var deviceShouldBeTarget : Ptr;
 	public var containsSuitableMedia : Ptr;
 	public var deviceSelectionChanged : Ptr;
+	@:hxmc.unsafe
 	public inline function new(version:Int, deviceShouldBeTarget:Ptr, containsSuitableMedia:Ptr, deviceSelectionChanged:Ptr) {
 		this.version = version;
 		this.deviceShouldBeTarget = deviceShouldBeTarget;

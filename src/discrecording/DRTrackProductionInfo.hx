@@ -11,6 +11,7 @@ import hxmc.unsafe.Ptr;
 	public var flags : Int;
 	public var blockSize : Int;
 	public var requestedAddress : I64;
+	@:hxmc.unsafe
 	public inline function new(buffer:Ptr, reqCount:Int, actCount:Int, flags:Int, blockSize:Int, requestedAddress:I64) {
 		this.buffer = buffer;
 		this.reqCount = reqCount;

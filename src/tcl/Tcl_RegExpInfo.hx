@@ -9,6 +9,7 @@ import hxmc.unsafe.Ptr;
 	public var matches : Ptr;
 	public var extendStart : I64;
 	public var reserved : I64;
+	@:hxmc.unsafe
 	public inline function new(nsubs:Int, matches:Ptr, extendStart:I64, reserved:I64) {
 		this.nsubs = nsubs;
 		this.matches = matches;

@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class TW_CUSTOMDSDATA {
 	public var InfoLength : Int;
 	public var hData : Ptr;
+	@:hxmc.unsafe
 	public inline function new(InfoLength:Int, hData:Ptr) {
 		this.InfoLength = InfoLength;
 		this.hData = hData;

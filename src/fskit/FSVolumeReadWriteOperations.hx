@@ -6,7 +6,9 @@ import foundation.NSError;
 import hxmc.I64;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeReadWriteOperations") @:deprecated extern interface FSVolumeReadWriteOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeReadWriteOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeReadWriteOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	function readFromFile(item:FSItem, offset:I64, length:I64, intoBuffer:FSMutableFileDataBuffer, replyHandler:(I64, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function writeContents(contents:NSData, toFile:FSItem, atOffset:I64, replyHandler:(I64, Null<NSError>) -> Void):Void;
 }

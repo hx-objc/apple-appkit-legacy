@@ -7,6 +7,7 @@ import hxmc.unsafe.UInt16;
 @:hxmc.struct class TW_EVENT {
 	public var pEvent : Ptr;
 	public var TWMessage : UInt16;
+	@:hxmc.unsafe
 	public inline function new(pEvent:Ptr, TWMessage:UInt16) {
 		this.pEvent = pEvent;
 		this.TWMessage = TWMessage;

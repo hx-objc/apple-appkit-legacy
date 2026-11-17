@@ -13,6 +13,7 @@ import hxmc.unsafe.Ptr;
 	public var space : Int;
 	public var user1 : Int;
 	public var user2 : Int;
+	@:hxmc.unsafe
 	public inline function new(image:Ptr, width:I64, height:I64, rowBytes:I64, pixelSize:I64, space:Int, user1:Int, user2:Int) {
 		this.image = image;
 		this.width = width;

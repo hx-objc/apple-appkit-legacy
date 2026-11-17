@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var Flags : Int;
 	public var Length : Int;
 	public var TheMem : Ptr;
+	@:hxmc.unsafe
 	public inline function new(Flags:Int, Length:Int, TheMem:Ptr) {
 		this.Flags = Flags;
 		this.Length = Length;

@@ -9,6 +9,7 @@ import hxmc.unsafe.Ptr;
 	public var clientData : Ptr;
 	public var deleteProc : Ptr;
 	public var parentPtr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(name:Ptr, fullName:Ptr, clientData:Ptr, deleteProc:Ptr, parentPtr:Ptr) {
 		this.name = name;
 		this.fullName = fullName;

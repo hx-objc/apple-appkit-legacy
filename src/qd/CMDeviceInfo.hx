@@ -13,6 +13,7 @@ import hxmc.unsafe.Ptr;
 	public var deviceName : Ptr;
 	public var profileCount : Int;
 	public var reserved : Int;
+	@:hxmc.unsafe
 	public inline function new(dataVersion:Int, deviceClass:Int, deviceID:Int, deviceScope:CMDeviceScope, deviceState:Int, defaultProfileID:Int, deviceName:Ptr, profileCount:Int, reserved:Int) {
 		this.dataVersion = dataVersion;
 		this.deviceClass = deviceClass;

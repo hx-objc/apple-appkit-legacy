@@ -11,6 +11,7 @@ import hxmc.unsafe.Ptr;
 	public var freeProc : Ptr;
 	public var clientData : Ptr;
 	public var nullSize : Int;
+	@:hxmc.unsafe
 	public inline function new(encodingName:CString, toUtfProc:Ptr, fromUtfProc:Ptr, freeProc:Ptr, clientData:Ptr, nullSize:Int) {
 		this.encodingName = encodingName;
 		this.toUtfProc = toUtfProc;

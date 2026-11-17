@@ -18,6 +18,7 @@ import hxmc.unsafe.Ptr;
 	public var dummy11 : Ptr;
 	public var dummy12 : Ptr;
 	public var dummy13 : Ptr;
+	@:hxmc.unsafe
 	public inline function new(nsPtr:Ptr, dummy1:Int, dummy2:Int, dummy3:Ptr, dummy4:Ptr, dummy5:Ptr, dummy6:Int, dummy7:Ptr, dummy8:Ptr, dummy9:Int, dummy10:Ptr, dummy11:Ptr, dummy12:Ptr, dummy13:Ptr) {
 		this.nsPtr = nsPtr;
 		this.dummy1 = dummy1;

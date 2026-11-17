@@ -9,6 +9,7 @@ import hxmc.unsafe.Ptr;
 	public var dupIntRepProc : Ptr;
 	public var updateStringProc : Ptr;
 	public var setFromAnyProc : Ptr;
+	@:hxmc.unsafe
 	public inline function new(name:Ptr, freeIntRepProc:Ptr, dupIntRepProc:Ptr, updateStringProc:Ptr, setFromAnyProc:Ptr) {
 		this.name = name;
 		this.freeIntRepProc = freeIntRepProc;

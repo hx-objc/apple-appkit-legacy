@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class Rb_fdset_t {
 	public var maxfd : Int;
 	public var fdset : Ptr;
+	@:hxmc.unsafe
 	public inline function new(maxfd:Int, fdset:Ptr) {
 		this.maxfd = maxfd;
 		this.fdset = fdset;

@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var CallBackProc : Ptr;
 	public var RefCon : Ptr;
 	public var Message : Int16;
+	@:hxmc.unsafe
 	public inline function new(CallBackProc:Ptr, RefCon:Ptr, Message:Int16) {
 		this.CallBackProc = CallBackProc;
 		this.RefCon = RefCon;

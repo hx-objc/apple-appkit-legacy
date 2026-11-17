@@ -6,16 +6,23 @@ import foundation.NSData;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeXattrOperations") @:deprecated extern interface FSVolumeXattrOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeXattrOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeXattrOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	var xattrOperationsInhibited(get, set) : Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function get_xattrOperationsInhibited():Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function set_xattrOperationsInhibited(v:Bool):Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function supportedXattrNamesForItem(item:FSItem):NSArray<FSFileName>;
+	@:hxmc.available(macos >= 15.4)
 	function getXattrNamed(name:FSFileName, ofItem:FSItem, replyHandler:(Null<NSData>, Null<NSError>) -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function setXattrNamed(name:FSFileName, toData:Null<NSData>, onItem:FSItem, policy:FSSetXattrPolicy, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function listXattrsOfItem(item:FSItem, replyHandler:(Null<NSArray<FSFileName>>, Null<NSError>) -> Void):Void;
 }

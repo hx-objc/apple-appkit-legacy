@@ -4,14 +4,19 @@ package fskit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeOpenCloseOperations") @:deprecated extern interface FSVolumeOpenCloseOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeOpenCloseOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeOpenCloseOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	var openCloseInhibited(get, set) : Bool;
 	@:selector("isOpenCloseInhibited")
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function get_openCloseInhibited():Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function set_openCloseInhibited(v:Bool):Bool;
+	@:hxmc.available(macos >= 15.4)
 	function openItem(item:FSItem, withModes:FSVolumeOpenModes, replyHandler:Null<NSError> -> Void):Void;
+	@:hxmc.available(macos >= 15.4)
 	function closeItem(item:FSItem, keepingModes:FSVolumeOpenModes, replyHandler:Null<NSError> -> Void):Void;
 }

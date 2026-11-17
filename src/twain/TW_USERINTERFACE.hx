@@ -8,6 +8,7 @@ import hxmc.unsafe.UInt16;
 	public var ShowUI : UInt16;
 	public var ModalUI : UInt16;
 	public var hParent : Ptr;
+	@:hxmc.unsafe
 	public inline function new(ShowUI:UInt16, ModalUI:UInt16, hParent:Ptr) {
 		this.ShowUI = ShowUI;
 		this.ModalUI = ModalUI;

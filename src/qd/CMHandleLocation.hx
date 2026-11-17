@@ -5,6 +5,7 @@ import hxmc.unsafe.Ptr;
 
 @:hxmc.struct class CMHandleLocation {
 	public var h : Ptr;
+	@:hxmc.unsafe
 	public inline function new(h:Ptr) {
 		this.h = h;
 	}

@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var tablePtr : Ptr;
 	public var nextIndex : Int;
 	public var nextEntryPtr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(tablePtr:Ptr, nextIndex:Int, nextEntryPtr:Ptr) {
 		this.tablePtr = tablePtr;
 		this.nextIndex = nextIndex;

@@ -2,6 +2,8 @@
 package tcl;
 
 import hxmc.I64;
+import hxmc.ReadOnlySpan;
+import hxmc.Span;
 import hxmc.unsafe.CString;
 import hxmc.unsafe.Int8;
 import hxmc.unsafe.Ptr;
@@ -9,29 +11,45 @@ import hxmc.unsafe.UInt16;
 
 @:hxmc.c @:hxmc.framework("Tcl") extern class Tcl {
 	public static function TclFreeObj(objPtr:Ptr):Void;
-	public static function TclTomMathInitializeStubs(interp:Ptr, version:CString, epoch:Int, revision:Int):CString;
-	public static function Tcl_Access(path:CString, mode:Int):Int;
-	public static function Tcl_AddErrorInfo(interp:Ptr, message:CString):Void;
+	@:hxmc.len(interp, 1)
+	public static function TclTomMathInitializeStubs(interp:Span<Tcl_Interp>, version:CString, epoch:Int, revision:Int):CString;
+	@:hxmc.safe
+	public static function Tcl_Access(path:String, mode:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AddErrorInfo(interp:Span<Tcl_Interp>, message:String):Void;
 	public static function Tcl_AddObjErrorInfo(interp:Ptr, message:CString, length:Int):Void;
 	public static function Tcl_AlertNotifier(clientData:Ptr):Void;
 	public static function Tcl_Alloc(size:Int):Ptr;
 	public static function Tcl_AllocStatBuf():Ptr;
-	public static function Tcl_AllowExceptions(interp:Ptr):Void;
-	public static function Tcl_AppInit(interp:Ptr):Int;
-	public static function Tcl_AppendAllObjTypes(interp:Ptr, objPtr:Ptr):Int;
-	public static function Tcl_AppendElement(interp:Ptr, element:CString):Void;
-	public static function Tcl_AppendExportList(interp:Ptr, nsPtr:Ptr, objPtr:Ptr):Int;
-	public static function Tcl_AppendFormatToObj(interp:Ptr, objPtr:Ptr, format:CString, objc:Int, objv:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AllowExceptions(interp:Span<Tcl_Interp>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppInit(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppendAllObjTypes(interp:Span<Tcl_Interp>, objPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppendElement(interp:Span<Tcl_Interp>, element:String):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_AppendExportList(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>, objPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppendFormatToObj(interp:Span<Tcl_Interp>, objPtr:Ptr, format:CString, objc:Int, objv:Ptr):Int;
 	public static function Tcl_AppendLimitedToObj(objPtr:Ptr, bytes:CString, length:Int, limit:Int, ellipsis:CString):Void;
-	public static function Tcl_AppendObjToErrorInfo(interp:Ptr, objPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppendObjToErrorInfo(interp:Span<Tcl_Interp>, objPtr:Ptr):Void;
 	public static function Tcl_AppendObjToObj(objPtr:Ptr, appendObjPtr:Ptr):Void;
-	public static function Tcl_AppendResultVA(interp:Ptr, argList:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AppendResultVA(interp:Span<Tcl_Interp>, argList:Ptr):Void;
 	public static function Tcl_AppendStringsToObjVA(objPtr:Ptr, argList:Ptr):Void;
 	public static function Tcl_AppendToObj(objPtr:Ptr, bytes:CString, length:Int):Void;
 	public static function Tcl_AppendUnicodeToObj(objPtr:Ptr, unicode:Ptr, length:Int):Void;
-	public static function Tcl_AsyncCreate(proc:Ptr, clientData:Ptr):Ptr;
+	@:hxmc.len(proc, 1)
+	public static function Tcl_AsyncCreate(proc:Span<Tcl_Interp>, clientData:Ptr):Ptr;
 	public static function Tcl_AsyncDelete(async:Ptr):Void;
-	public static function Tcl_AsyncInvoke(interp:Ptr, code:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_AsyncInvoke(interp:Span<Tcl_Interp>, code:Int):Int;
 	public static function Tcl_AsyncMark(async:Ptr):Void;
 	public static function Tcl_AsyncReady():Int;
 	public static function Tcl_AttemptAlloc(size:Int):Ptr;
@@ -39,72 +57,126 @@ import hxmc.unsafe.UInt16;
 	public static function Tcl_AttemptDbCkrealloc(ptr:Ptr, size:Int, file:CString, line:Int):Ptr;
 	public static function Tcl_AttemptRealloc(ptr:Ptr, size:Int):Ptr;
 	public static function Tcl_AttemptSetObjLength(objPtr:Ptr, length:Int):Int;
-	public static function Tcl_BackgroundError(interp:Ptr):Void;
-	public static function Tcl_Backslash(src:CString, readPtr:Ptr):Int8;
-	public static function Tcl_BadChannelOption(interp:Ptr, optionName:CString, optionList:CString):Int;
-	public static function Tcl_CallWhenDeleted(interp:Ptr, proc:Ptr, clientData:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_BackgroundError(interp:Span<Tcl_Interp>):Void;
+	@:hxmc.safe
+	@:hxmc.len(readPtr, 1)
+	public static function Tcl_Backslash(src:String, readPtr:Span<Int>):Int8;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_BadChannelOption(interp:Span<Tcl_Interp>, optionName:String, optionList:String):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_CallWhenDeleted(interp:Span<Tcl_Interp>, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
 	public static function Tcl_CancelIdleCall(idleProc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_ChannelBlockModeProc(chanTypePtr:Ptr):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelBlockModeProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
 	public static function Tcl_ChannelBuffered(chan:Ptr):Int;
-	public static function Tcl_ChannelClose2Proc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelCloseProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelFlushProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelGetHandleProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelGetOptionProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelHandlerProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelInputProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelName(chanTypePtr:Ptr):CString;
-	public static function Tcl_ChannelOutputProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelSeekProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelSetOptionProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelThreadActionProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelTruncateProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelVersion(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelWatchProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_ChannelWideSeekProc(chanTypePtr:Ptr):Ptr;
-	public static function Tcl_Chdir(dirName:CString):Int;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelClose2Proc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelCloseProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelFlushProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelGetHandleProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelGetOptionProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelHandlerProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelInputProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.safe
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelName(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):String;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelOutputProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelSeekProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelSetOptionProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelThreadActionProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelTruncateProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelVersion(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelWatchProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.len(chanTypePtr, 1)
+	public static function Tcl_ChannelWideSeekProc(chanTypePtr:ReadOnlySpan<Tcl_ChannelType>):Ptr;
+	@:hxmc.safe
+	public static function Tcl_Chdir(dirName:String):Int;
 	public static function Tcl_ClearChannelHandlers(channel:Ptr):Void;
-	public static function Tcl_Close(interp:Ptr, chan:Ptr):Int;
-	public static function Tcl_CommandComplete(cmd:CString):Int;
-	public static function Tcl_CommandTraceInfo(interp:Ptr, varName:CString, flags:Int, procPtr:Ptr, prevClientData:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_Close(interp:Span<Tcl_Interp>, chan:Ptr):Int;
+	@:hxmc.safe
+	public static function Tcl_CommandComplete(cmd:String):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(procPtr, 1)
+	public static function Tcl_CommandTraceInfo(interp:Span<Tcl_Interp>, varName:CString, flags:Int, procPtr:Span<Tcl_Interp>, prevClientData:Ptr):Ptr;
 	public static function Tcl_Concat(argc:Int, argv:Ptr):Ptr;
 	public static function Tcl_ConcatObj(objc:Int, objv:Ptr):Ptr;
 	public static function Tcl_ConditionFinalize(condPtr:Ptr):Void;
 	public static function Tcl_ConditionNotify(condPtr:Ptr):Void;
-	public static function Tcl_ConditionWait(condPtr:Ptr, mutexPtr:Ptr, timePtr:Ptr):Void;
+	@:hxmc.len(timePtr, 1)
+	public static function Tcl_ConditionWait(condPtr:Ptr, mutexPtr:Ptr, timePtr:Span<Tcl_Time>):Void;
 	public static function Tcl_ConvertCountedElement(src:CString, length:Int, dst:Ptr, flags:Int):Int;
 	public static function Tcl_ConvertElement(src:CString, dst:Ptr, flags:Int):Int;
-	public static function Tcl_ConvertToType(interp:Ptr, objPtr:Ptr, typePtr:Ptr):Int;
-	public static function Tcl_CreateAlias(slave:Ptr, slaveCmd:CString, target:Ptr, targetCmd:CString, argc:Int, argv:Ptr):Int;
-	public static function Tcl_CreateAliasObj(slave:Ptr, slaveCmd:CString, target:Ptr, targetCmd:CString, objc:Int, objv:Ptr):Int;
-	public static function Tcl_CreateChannel(typePtr:Ptr, chanName:CString, instanceData:Ptr, mask:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_ConvertToType(interp:Span<Tcl_Interp>, objPtr:Ptr, typePtr:Span<Tcl_ObjType>):Int;
+	@:hxmc.len(slave, 1)
+	@:hxmc.len(target, 1)
+	public static function Tcl_CreateAlias(slave:Span<Tcl_Interp>, slaveCmd:CString, target:Span<Tcl_Interp>, targetCmd:CString, argc:Int, argv:Ptr):Int;
+	@:hxmc.len(slave, 1)
+	@:hxmc.len(target, 1)
+	public static function Tcl_CreateAliasObj(slave:Span<Tcl_Interp>, slaveCmd:CString, target:Span<Tcl_Interp>, targetCmd:CString, objc:Int, objv:Ptr):Int;
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_CreateChannel(typePtr:Span<Tcl_ChannelType>, chanName:CString, instanceData:Ptr, mask:Int):Ptr;
 	public static function Tcl_CreateChannelHandler(chan:Ptr, mask:Int, proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_CreateCloseHandler(chan:Ptr, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_CreateCommand(interp:Ptr, cmdName:CString, proc:Ptr, clientData:Ptr, deleteProc:Ptr):Ptr;
-	public static function Tcl_CreateEncoding(typePtr:Ptr):Ptr;
-	public static function Tcl_CreateEnsemble(interp:Ptr, name:CString, namespacePtr:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_CreateCommand(interp:Span<Tcl_Interp>, cmdName:CString, proc:Span<Tcl_Interp>, clientData:Ptr, deleteProc:Ptr):Ptr;
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_CreateEncoding(typePtr:ReadOnlySpan<Tcl_EncodingType>):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(namespacePtr, 1)
+	public static function Tcl_CreateEnsemble(interp:Span<Tcl_Interp>, name:CString, namespacePtr:Span<Tcl_Namespace>, flags:Int):Ptr;
 	public static function Tcl_CreateEventSource(setupProc:Ptr, checkProc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_CreateExitHandler(proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_CreateFileHandler(fd:Int, mask:Int, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_CreateHashEntry(tablePtr:Ptr, key:CString, newPtr:Ptr):Ptr;
+	@:hxmc.len(newPtr, 1)
+	public static function Tcl_CreateHashEntry(tablePtr:Ptr, key:CString, newPtr:Span<Int>):Ptr;
 	public static function Tcl_CreateInterp():Ptr;
 	public static function Tcl_CreateMathFunc(interp:Ptr, name:CString, numArgs:Int, argTypes:Ptr, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_CreateNamespace(interp:Ptr, name:CString, clientData:Ptr, deleteProc:Ptr):Ptr;
-	public static function Tcl_CreateObjCommand(interp:Ptr, cmdName:CString, proc:Ptr, clientData:Ptr, deleteProc:Ptr):Ptr;
-	public static function Tcl_CreateObjTrace(interp:Ptr, level:Int, flags:Int, objProc:Ptr, clientData:Ptr, delProc:Ptr):Ptr;
-	public static function Tcl_CreateSlave(interp:Ptr, slaveName:CString, isSafe:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_CreateNamespace(interp:Span<Tcl_Interp>, name:CString, clientData:Ptr, deleteProc:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_CreateObjCommand(interp:Span<Tcl_Interp>, cmdName:CString, proc:Span<Tcl_Interp>, clientData:Ptr, deleteProc:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(objProc, 1)
+	public static function Tcl_CreateObjTrace(interp:Span<Tcl_Interp>, level:Int, flags:Int, objProc:Span<Tcl_Interp>, clientData:Ptr, delProc:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_CreateSlave(interp:Span<Tcl_Interp>, slaveName:CString, isSafe:Int):Ptr;
 	public static function Tcl_CreateThread(idPtr:Ptr, proc:Ptr, clientData:Ptr, stackSize:Int, flags:Int):Int;
 	public static function Tcl_CreateThreadExitHandler(proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_CreateTimerHandler(milliseconds:Int, proc:Ptr, clientData:Ptr):Ptr;
-	public static function Tcl_CreateTrace(interp:Ptr, level:Int, proc:Ptr, clientData:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_CreateTrace(interp:Span<Tcl_Interp>, level:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Ptr;
 	public static function Tcl_CutChannel(channel:Ptr):Void;
 	public static function Tcl_DStringAppend(dsPtr:Ptr, bytes:CString, length:Int):Ptr;
 	public static function Tcl_DStringAppendElement(dsPtr:Ptr, element:CString):Ptr;
 	public static function Tcl_DStringEndSublist(dsPtr:Ptr):Void;
 	public static function Tcl_DStringFree(dsPtr:Ptr):Void;
-	public static function Tcl_DStringGetResult(interp:Ptr, dsPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DStringGetResult(interp:Span<Tcl_Interp>, dsPtr:Ptr):Void;
 	public static function Tcl_DStringInit(dsPtr:Ptr):Void;
-	public static function Tcl_DStringResult(interp:Ptr, dsPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DStringResult(interp:Span<Tcl_Interp>, dsPtr:Ptr):Void;
 	public static function Tcl_DStringSetLength(dsPtr:Ptr, length:Int):Void;
 	public static function Tcl_DStringStartSublist(dsPtr:Ptr):Void;
 	public static function Tcl_DbCkalloc(size:Int, file:CString, line:Int):Ptr;
@@ -124,264 +196,490 @@ import hxmc.unsafe.UInt16;
 	public static function Tcl_DbNewStringObj(bytes:CString, length:Int, file:CString, line:Int):Ptr;
 	public static function Tcl_DbNewWideIntObj(wideValue:I64, file:CString, line:Int):Ptr;
 	public static function Tcl_DecrRefCount(objPtr:Ptr):Void;
-	public static function Tcl_DeleteAssocData(interp:Ptr, name:CString):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DeleteAssocData(interp:Span<Tcl_Interp>, name:String):Void;
 	public static function Tcl_DeleteChannelHandler(chan:Ptr, proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_DeleteCloseHandler(chan:Ptr, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_DeleteCommand(interp:Ptr, cmdName:CString):Int;
-	public static function Tcl_DeleteCommandFromToken(interp:Ptr, command:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DeleteCommand(interp:Span<Tcl_Interp>, cmdName:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DeleteCommandFromToken(interp:Span<Tcl_Interp>, command:Ptr):Int;
 	public static function Tcl_DeleteEventSource(setupProc:Ptr, checkProc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_DeleteEvents(proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_DeleteExitHandler(proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_DeleteFileHandler(fd:Int):Void;
 	public static function Tcl_DeleteHashEntry(entryPtr:Ptr):Void;
 	public static function Tcl_DeleteHashTable(tablePtr:Ptr):Void;
-	public static function Tcl_DeleteInterp(interp:Ptr):Void;
-	public static function Tcl_DeleteNamespace(nsPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DeleteInterp(interp:Span<Tcl_Interp>):Void;
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_DeleteNamespace(nsPtr:Span<Tcl_Namespace>):Void;
 	public static function Tcl_DeleteThreadExitHandler(proc:Ptr, clientData:Ptr):Void;
 	public static function Tcl_DeleteTimerHandler(token:Ptr):Void;
-	public static function Tcl_DeleteTrace(interp:Ptr, trace:Ptr):Void;
-	public static function Tcl_DetachChannel(interp:Ptr, channel:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DeleteTrace(interp:Span<Tcl_Interp>, trace:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DetachChannel(interp:Span<Tcl_Interp>, channel:Ptr):Int;
 	public static function Tcl_DetachPids(numPids:Int, pidPtr:Ptr):Void;
-	public static function Tcl_DictObjDone(searchPtr:Ptr):Void;
-	public static function Tcl_DictObjFirst(interp:Ptr, dictPtr:Ptr, searchPtr:Ptr, keyPtrPtr:Ptr, valuePtrPtr:Ptr, donePtr:Ptr):Int;
-	public static function Tcl_DictObjGet(interp:Ptr, dictPtr:Ptr, keyPtr:Ptr, valuePtrPtr:Ptr):Int;
-	public static function Tcl_DictObjNext(searchPtr:Ptr, keyPtrPtr:Ptr, valuePtrPtr:Ptr, donePtr:Ptr):Void;
-	public static function Tcl_DictObjPut(interp:Ptr, dictPtr:Ptr, keyPtr:Ptr, valuePtr:Ptr):Int;
-	public static function Tcl_DictObjPutKeyList(interp:Ptr, dictPtr:Ptr, keyc:Int, keyv:Ptr, valuePtr:Ptr):Int;
-	public static function Tcl_DictObjRemove(interp:Ptr, dictPtr:Ptr, keyPtr:Ptr):Int;
-	public static function Tcl_DictObjRemoveKeyList(interp:Ptr, dictPtr:Ptr, keyc:Int, keyv:Ptr):Int;
-	public static function Tcl_DictObjSize(interp:Ptr, dictPtr:Ptr, sizePtr:Ptr):Int;
+	@:hxmc.len(searchPtr, 1)
+	public static function Tcl_DictObjDone(searchPtr:Span<Tcl_DictSearch>):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(searchPtr, 1)
+	@:hxmc.len(donePtr, 1)
+	public static function Tcl_DictObjFirst(interp:Span<Tcl_Interp>, dictPtr:Ptr, searchPtr:Span<Tcl_DictSearch>, keyPtrPtr:Ptr, valuePtrPtr:Ptr, donePtr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DictObjGet(interp:Span<Tcl_Interp>, dictPtr:Ptr, keyPtr:Ptr, valuePtrPtr:Ptr):Int;
+	@:hxmc.len(searchPtr, 1)
+	@:hxmc.len(donePtr, 1)
+	public static function Tcl_DictObjNext(searchPtr:Span<Tcl_DictSearch>, keyPtrPtr:Ptr, valuePtrPtr:Ptr, donePtr:Span<Int>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DictObjPut(interp:Span<Tcl_Interp>, dictPtr:Ptr, keyPtr:Ptr, valuePtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DictObjPutKeyList(interp:Span<Tcl_Interp>, dictPtr:Ptr, keyc:Int, keyv:Ptr, valuePtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DictObjRemove(interp:Span<Tcl_Interp>, dictPtr:Ptr, keyPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_DictObjRemoveKeyList(interp:Span<Tcl_Interp>, dictPtr:Ptr, keyc:Int, keyv:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(sizePtr, 1)
+	public static function Tcl_DictObjSize(interp:Span<Tcl_Interp>, dictPtr:Ptr, sizePtr:Span<Int>):Int;
 	public static function Tcl_DiscardInterpState(state:Ptr):Void;
 	public static function Tcl_DiscardResult(statePtr:Ptr):Void;
 	public static function Tcl_DoOneEvent(flags:Int):Int;
 	public static function Tcl_DoWhenIdle(proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_DontCallWhenDeleted(interp:Ptr, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_DumpActiveMemory(fileName:CString):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_DontCallWhenDeleted(interp:Span<Tcl_Interp>, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
+	@:hxmc.safe
+	public static function Tcl_DumpActiveMemory(fileName:String):Int;
 	public static function Tcl_DuplicateObj(objPtr:Ptr):Ptr;
 	public static function Tcl_Eof(chan:Ptr):Int;
-	public static function Tcl_ErrnoId():CString;
-	public static function Tcl_ErrnoMsg(err:Int):CString;
-	public static function Tcl_Eval(interp:Ptr, script:CString):Int;
+	@:hxmc.safe
+	public static function Tcl_ErrnoId():String;
+	@:hxmc.safe
+	public static function Tcl_ErrnoMsg(err:Int):String;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_Eval(interp:Span<Tcl_Interp>, script:String):Int;
 	public static function Tcl_EvalEx(interp:Ptr, script:CString, numBytes:Int, flags:Int):Int;
-	public static function Tcl_EvalFile(interp:Ptr, fileName:CString):Int;
-	public static function Tcl_EvalObj(interp:Ptr, objPtr:Ptr):Int;
-	public static function Tcl_EvalObjEx(interp:Ptr, objPtr:Ptr, flags:Int):Int;
-	public static function Tcl_EvalObjv(interp:Ptr, objc:Int, objv:Ptr, flags:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_EvalFile(interp:Span<Tcl_Interp>, fileName:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_EvalObj(interp:Span<Tcl_Interp>, objPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_EvalObjEx(interp:Span<Tcl_Interp>, objPtr:Ptr, flags:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_EvalObjv(interp:Span<Tcl_Interp>, objc:Int, objv:Ptr, flags:Int):Int;
 	public static function Tcl_EvalTokens(interp:Ptr, tokenPtr:Ptr, count:Int):Ptr;
 	public static function Tcl_EvalTokensStandard(interp:Ptr, tokenPtr:Ptr, count:Int):Int;
 	public static function Tcl_EventuallyFree(clientData:Ptr, freeProc:Ptr):Void;
 	public static function Tcl_Exit(status:Int):Void;
 	public static function Tcl_ExitThread(status:Int):Void;
-	public static function Tcl_Export(interp:Ptr, nsPtr:Ptr, pattern:CString, resetListFirst:Int):Int;
-	public static function Tcl_ExposeCommand(interp:Ptr, hiddenCmdToken:CString, cmdName:CString):Int;
-	public static function Tcl_ExprBoolean(interp:Ptr, expr:CString, ptr:Ptr):Int;
-	public static function Tcl_ExprBooleanObj(interp:Ptr, objPtr:Ptr, ptr:Ptr):Int;
-	public static function Tcl_ExprDouble(interp:Ptr, expr:CString, ptr:Ptr):Int;
-	public static function Tcl_ExprDoubleObj(interp:Ptr, objPtr:Ptr, ptr:Ptr):Int;
-	public static function Tcl_ExprLong(interp:Ptr, expr:CString, ptr:Ptr):Int;
-	public static function Tcl_ExprLongObj(interp:Ptr, objPtr:Ptr, ptr:Ptr):Int;
-	public static function Tcl_ExprObj(interp:Ptr, objPtr:Ptr, resultPtrPtr:Ptr):Int;
-	public static function Tcl_ExprString(interp:Ptr, expr:CString):Int;
-	public static function Tcl_ExternalToUtf(interp:Ptr, encoding:Ptr, src:CString, srcLen:Int, flags:Int, statePtr:Ptr, dst:Ptr, dstLen:Int, srcReadPtr:Ptr, dstWrotePtr:Ptr, dstCharsPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_Export(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>, pattern:String, resetListFirst:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ExposeCommand(interp:Span<Tcl_Interp>, hiddenCmdToken:String, cmdName:String):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprBoolean(interp:Span<Tcl_Interp>, expr:String, ptr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprBooleanObj(interp:Span<Tcl_Interp>, objPtr:Ptr, ptr:Span<Int>):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprDouble(interp:Span<Tcl_Interp>, expr:String, ptr:Span<Float>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprDoubleObj(interp:Span<Tcl_Interp>, objPtr:Ptr, ptr:Span<Float>):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprLong(interp:Span<Tcl_Interp>, expr:String, ptr:Span<I64>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(ptr, 1)
+	public static function Tcl_ExprLongObj(interp:Span<Tcl_Interp>, objPtr:Ptr, ptr:Span<I64>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ExprObj(interp:Span<Tcl_Interp>, objPtr:Ptr, resultPtrPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ExprString(interp:Span<Tcl_Interp>, expr:String):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(srcReadPtr, 1)
+	@:hxmc.len(dstWrotePtr, 1)
+	@:hxmc.len(dstCharsPtr, 1)
+	public static function Tcl_ExternalToUtf(interp:Span<Tcl_Interp>, encoding:Ptr, src:CString, srcLen:Int, flags:Int, statePtr:Ptr, dst:Ptr, dstLen:Int, srcReadPtr:Span<Int>, dstWrotePtr:Span<Int>, dstCharsPtr:Span<Int>):Int;
 	public static function Tcl_ExternalToUtfDString(encoding:Ptr, src:CString, srcLen:Int, dsPtr:Ptr):Ptr;
 	public static function Tcl_FSAccess(pathPtr:Ptr, mode:Int):Int;
 	public static function Tcl_FSChdir(pathPtr:Ptr):Int;
-	public static function Tcl_FSConvertToPathType(interp:Ptr, pathPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSConvertToPathType(interp:Span<Tcl_Interp>, pathPtr:Ptr):Int;
 	public static function Tcl_FSCopyDirectory(srcPathPtr:Ptr, destPathPtr:Ptr, errorPtr:Ptr):Int;
 	public static function Tcl_FSCopyFile(srcPathPtr:Ptr, destPathPtr:Ptr):Int;
 	public static function Tcl_FSCreateDirectory(pathPtr:Ptr):Int;
-	public static function Tcl_FSData(fsPtr:Ptr):Ptr;
+	@:hxmc.len(fsPtr, 1)
+	public static function Tcl_FSData(fsPtr:Span<Tcl_Filesystem>):Ptr;
 	public static function Tcl_FSDeleteFile(pathPtr:Ptr):Int;
 	public static function Tcl_FSEqualPaths(firstPtr:Ptr, secondPtr:Ptr):Int;
-	public static function Tcl_FSEvalFile(interp:Ptr, fileName:Ptr):Int;
-	public static function Tcl_FSEvalFileEx(interp:Ptr, fileName:Ptr, encodingName:CString):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSEvalFile(interp:Span<Tcl_Interp>, fileName:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSEvalFileEx(interp:Span<Tcl_Interp>, fileName:Ptr, encodingName:CString):Int;
 	public static function Tcl_FSFileAttrStrings(pathPtr:Ptr, objPtrRef:Ptr):Ptr;
-	public static function Tcl_FSFileAttrsGet(interp:Ptr, index:Int, pathPtr:Ptr, objPtrRef:Ptr):Int;
-	public static function Tcl_FSFileAttrsSet(interp:Ptr, index:Int, pathPtr:Ptr, objPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSFileAttrsGet(interp:Span<Tcl_Interp>, index:Int, pathPtr:Ptr, objPtrRef:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSFileAttrsSet(interp:Span<Tcl_Interp>, index:Int, pathPtr:Ptr, objPtr:Ptr):Int;
 	public static function Tcl_FSFileSystemInfo(pathPtr:Ptr):Ptr;
-	public static function Tcl_FSGetCwd(interp:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSGetCwd(interp:Span<Tcl_Interp>):Ptr;
 	public static function Tcl_FSGetFileSystemForPath(pathPtr:Ptr):Ptr;
-	public static function Tcl_FSGetInternalRep(pathPtr:Ptr, fsPtr:Ptr):Ptr;
+	@:hxmc.len(fsPtr, 1)
+	public static function Tcl_FSGetInternalRep(pathPtr:Ptr, fsPtr:Span<Tcl_Filesystem>):Ptr;
 	public static function Tcl_FSGetNativePath(pathPtr:Ptr):CString;
-	public static function Tcl_FSGetNormalizedPath(interp:Ptr, pathPtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSGetNormalizedPath(interp:Span<Tcl_Interp>, pathPtr:Ptr):Ptr;
 	public static function Tcl_FSGetPathType(pathPtr:Ptr):Tcl_PathType;
-	public static function Tcl_FSGetTranslatedPath(interp:Ptr, pathPtr:Ptr):Ptr;
-	public static function Tcl_FSGetTranslatedStringPath(interp:Ptr, pathPtr:Ptr):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSGetTranslatedPath(interp:Span<Tcl_Interp>, pathPtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSGetTranslatedStringPath(interp:Span<Tcl_Interp>, pathPtr:Ptr):CString;
 	public static function Tcl_FSJoinPath(listObj:Ptr, elements:Int):Ptr;
 	public static function Tcl_FSJoinToPath(pathPtr:Ptr, objc:Int, objv:Ptr):Ptr;
 	public static function Tcl_FSLink(pathPtr:Ptr, toPtr:Ptr, linkAction:Int):Ptr;
 	public static function Tcl_FSListVolumes():Ptr;
-	public static function Tcl_FSLoadFile(interp:Ptr, pathPtr:Ptr, sym1:CString, sym2:CString, proc1Ptr:Ptr, proc2Ptr:Ptr, handlePtr:Ptr, unloadProcPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSLoadFile(interp:Span<Tcl_Interp>, pathPtr:Ptr, sym1:CString, sym2:CString, proc1Ptr:Ptr, proc2Ptr:Ptr, handlePtr:Ptr, unloadProcPtr:Ptr):Int;
 	public static function Tcl_FSLstat(pathPtr:Ptr, buf:Ptr):Int;
-	public static function Tcl_FSMatchInDirectory(interp:Ptr, result:Ptr, pathPtr:Ptr, pattern:CString, types:Ptr):Int;
-	public static function Tcl_FSMountsChanged(fsPtr:Ptr):Void;
-	public static function Tcl_FSNewNativePath(fromFilesystem:Ptr, clientData:Ptr):Ptr;
-	public static function Tcl_FSOpenFileChannel(interp:Ptr, pathPtr:Ptr, modeString:CString, permissions:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSMatchInDirectory(interp:Span<Tcl_Interp>, result:Ptr, pathPtr:Ptr, pattern:CString, types:Ptr):Int;
+	@:hxmc.len(fsPtr, 1)
+	public static function Tcl_FSMountsChanged(fsPtr:Span<Tcl_Filesystem>):Void;
+	@:hxmc.len(fromFilesystem, 1)
+	public static function Tcl_FSNewNativePath(fromFilesystem:Span<Tcl_Filesystem>, clientData:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FSOpenFileChannel(interp:Span<Tcl_Interp>, pathPtr:Ptr, modeString:CString, permissions:Int):Ptr;
 	public static function Tcl_FSPathSeparator(pathPtr:Ptr):Ptr;
-	public static function Tcl_FSRegister(clientData:Ptr, fsPtr:Ptr):Int;
+	@:hxmc.len(fsPtr, 1)
+	public static function Tcl_FSRegister(clientData:Ptr, fsPtr:Span<Tcl_Filesystem>):Int;
 	public static function Tcl_FSRemoveDirectory(pathPtr:Ptr, recursive:Int, errorPtr:Ptr):Int;
 	public static function Tcl_FSRenameFile(srcPathPtr:Ptr, destPathPtr:Ptr):Int;
-	public static function Tcl_FSSplitPath(pathPtr:Ptr, lenPtr:Ptr):Ptr;
+	@:hxmc.len(lenPtr, 1)
+	public static function Tcl_FSSplitPath(pathPtr:Ptr, lenPtr:Span<Int>):Ptr;
 	public static function Tcl_FSStat(pathPtr:Ptr, buf:Ptr):Int;
-	public static function Tcl_FSUnregister(fsPtr:Ptr):Int;
+	@:hxmc.len(fsPtr, 1)
+	public static function Tcl_FSUnregister(fsPtr:Span<Tcl_Filesystem>):Int;
 	public static function Tcl_FSUtime(pathPtr:Ptr, tval:Ptr):Int;
 	public static function Tcl_Finalize():Void;
 	public static function Tcl_FinalizeNotifier(clientData:Ptr):Void;
 	public static function Tcl_FinalizeThread():Void;
-	public static function Tcl_FindCommand(interp:Ptr, name:CString, contextNsPtr:Ptr, flags:Int):Ptr;
-	public static function Tcl_FindEnsemble(interp:Ptr, cmdNameObj:Ptr, flags:Int):Ptr;
-	public static function Tcl_FindExecutable(argv0:CString):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(contextNsPtr, 1)
+	public static function Tcl_FindCommand(interp:Span<Tcl_Interp>, name:CString, contextNsPtr:Span<Tcl_Namespace>, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FindEnsemble(interp:Span<Tcl_Interp>, cmdNameObj:Ptr, flags:Int):Ptr;
+	@:hxmc.safe
+	public static function Tcl_FindExecutable(argv0:String):Void;
 	public static function Tcl_FindHashEntry(tablePtr:Ptr, key:CString):Ptr;
-	public static function Tcl_FindNamespace(interp:Ptr, name:CString, contextNsPtr:Ptr, flags:Int):Ptr;
-	public static function Tcl_FirstHashEntry(tablePtr:Ptr, searchPtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(contextNsPtr, 1)
+	public static function Tcl_FindNamespace(interp:Span<Tcl_Interp>, name:CString, contextNsPtr:Span<Tcl_Namespace>, flags:Int):Ptr;
+	@:hxmc.len(searchPtr, 1)
+	public static function Tcl_FirstHashEntry(tablePtr:Ptr, searchPtr:Span<Tcl_HashSearch>):Ptr;
 	public static function Tcl_Flush(chan:Ptr):Int;
-	public static function Tcl_ForgetImport(interp:Ptr, nsPtr:Ptr, pattern:CString):Int;
-	public static function Tcl_Format(interp:Ptr, format:CString, objc:Int, objv:Ptr):Ptr;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_ForgetImport(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>, pattern:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_Format(interp:Span<Tcl_Interp>, format:CString, objc:Int, objv:Ptr):Ptr;
 	public static function Tcl_Free(ptr:Ptr):Void;
 	public static function Tcl_FreeEncoding(encoding:Ptr):Void;
 	public static function Tcl_FreeParse(parsePtr:Ptr):Void;
-	public static function Tcl_FreeResult(interp:Ptr):Void;
-	public static function Tcl_GetAlias(interp:Ptr, slaveCmd:CString, targetInterpPtr:Ptr, targetCmdPtr:Ptr, argcPtr:Ptr, argvPtr:Ptr):Int;
-	public static function Tcl_GetAliasObj(interp:Ptr, slaveCmd:CString, targetInterpPtr:Ptr, targetCmdPtr:Ptr, objcPtr:Ptr, objv:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_FreeResult(interp:Span<Tcl_Interp>):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(argcPtr, 1)
+	public static function Tcl_GetAlias(interp:Span<Tcl_Interp>, slaveCmd:CString, targetInterpPtr:Ptr, targetCmdPtr:Ptr, argcPtr:Span<Int>, argvPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(objcPtr, 1)
+	public static function Tcl_GetAliasObj(interp:Span<Tcl_Interp>, slaveCmd:CString, targetInterpPtr:Ptr, targetCmdPtr:Ptr, objcPtr:Span<Int>, objv:Ptr):Int;
 	public static function Tcl_GetAllocMutex():Ptr;
-	public static function Tcl_GetAssocData(interp:Ptr, name:CString, procPtr:Ptr):Ptr;
-	public static function Tcl_GetBignumFromObj(interp:Ptr, obj:Ptr, value:Ptr):Int;
-	public static function Tcl_GetBoolean(interp:Ptr, src:CString, boolPtr:Ptr):Int;
-	public static function Tcl_GetBooleanFromObj(interp:Ptr, objPtr:Ptr, boolPtr:Ptr):Int;
-	public static function Tcl_GetByteArrayFromObj(objPtr:Ptr, lengthPtr:Ptr):Ptr;
-	public static function Tcl_GetChannel(interp:Ptr, chanName:CString, modePtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetAssocData(interp:Span<Tcl_Interp>, name:CString, procPtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetBignumFromObj(interp:Span<Tcl_Interp>, obj:Ptr, value:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(boolPtr, 1)
+	public static function Tcl_GetBoolean(interp:Span<Tcl_Interp>, src:String, boolPtr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(boolPtr, 1)
+	public static function Tcl_GetBooleanFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, boolPtr:Span<Int>):Int;
+	@:hxmc.len(lengthPtr, 1)
+	public static function Tcl_GetByteArrayFromObj(objPtr:Ptr, lengthPtr:Span<Int>):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(modePtr, 1)
+	public static function Tcl_GetChannel(interp:Span<Tcl_Interp>, chanName:CString, modePtr:Span<Int>):Ptr;
 	public static function Tcl_GetChannelBufferSize(chan:Ptr):Int;
 	public static function Tcl_GetChannelError(chan:Ptr, msg:Ptr):Void;
-	public static function Tcl_GetChannelErrorInterp(interp:Ptr, msg:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetChannelErrorInterp(interp:Span<Tcl_Interp>, msg:Ptr):Void;
 	public static function Tcl_GetChannelHandle(chan:Ptr, direction:Int, handlePtr:Ptr):Int;
 	public static function Tcl_GetChannelInstanceData(chan:Ptr):Ptr;
 	public static function Tcl_GetChannelMode(chan:Ptr):Int;
 	public static function Tcl_GetChannelName(chan:Ptr):CString;
-	public static function Tcl_GetChannelNames(interp:Ptr):Int;
-	public static function Tcl_GetChannelNamesEx(interp:Ptr, pattern:CString):Int;
-	public static function Tcl_GetChannelOption(interp:Ptr, chan:Ptr, optionName:CString, dsPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetChannelNames(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetChannelNamesEx(interp:Span<Tcl_Interp>, pattern:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetChannelOption(interp:Span<Tcl_Interp>, chan:Ptr, optionName:CString, dsPtr:Ptr):Int;
 	public static function Tcl_GetChannelThread(channel:Ptr):Ptr;
 	public static function Tcl_GetChannelType(chan:Ptr):Ptr;
 	public static function Tcl_GetCharLength(objPtr:Ptr):Int;
-	public static function Tcl_GetCommandFromObj(interp:Ptr, objPtr:Ptr):Ptr;
-	public static function Tcl_GetCommandFullName(interp:Ptr, command:Ptr, objPtr:Ptr):Void;
-	public static function Tcl_GetCommandInfo(interp:Ptr, cmdName:CString, infoPtr:Ptr):Int;
-	public static function Tcl_GetCommandInfoFromToken(token:Ptr, infoPtr:Ptr):Int;
-	public static function Tcl_GetCommandName(interp:Ptr, command:Ptr):CString;
-	public static function Tcl_GetCurrentNamespace(interp:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetCommandFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetCommandFullName(interp:Span<Tcl_Interp>, command:Ptr, objPtr:Ptr):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(infoPtr, 1)
+	public static function Tcl_GetCommandInfo(interp:Span<Tcl_Interp>, cmdName:String, infoPtr:Span<Tcl_CmdInfo>):Int;
+	@:hxmc.len(infoPtr, 1)
+	public static function Tcl_GetCommandInfoFromToken(token:Ptr, infoPtr:Span<Tcl_CmdInfo>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetCommandName(interp:Span<Tcl_Interp>, command:Ptr):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetCurrentNamespace(interp:Span<Tcl_Interp>):Ptr;
 	public static function Tcl_GetCurrentThread():Ptr;
-	public static function Tcl_GetCwd(interp:Ptr, cwdPtr:Ptr):Ptr;
-	public static function Tcl_GetDefaultEncodingDir():CString;
-	public static function Tcl_GetDouble(interp:Ptr, src:CString, doublePtr:Ptr):Int;
-	public static function Tcl_GetDoubleFromObj(interp:Ptr, objPtr:Ptr, doublePtr:Ptr):Int;
-	public static function Tcl_GetEncoding(interp:Ptr, name:CString):Ptr;
-	public static function Tcl_GetEncodingFromObj(interp:Ptr, objPtr:Ptr, encodingPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetCwd(interp:Span<Tcl_Interp>, cwdPtr:Ptr):Ptr;
+	@:hxmc.safe
+	public static function Tcl_GetDefaultEncodingDir():String;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(doublePtr, 1)
+	public static function Tcl_GetDouble(interp:Span<Tcl_Interp>, src:String, doublePtr:Span<Float>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(doublePtr, 1)
+	public static function Tcl_GetDoubleFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, doublePtr:Span<Float>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEncoding(interp:Span<Tcl_Interp>, name:CString):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEncodingFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, encodingPtr:Ptr):Int;
 	public static function Tcl_GetEncodingName(encoding:Ptr):CString;
 	public static function Tcl_GetEncodingNameFromEnvironment(bufPtr:Ptr):CString;
-	public static function Tcl_GetEncodingNames(interp:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEncodingNames(interp:Span<Tcl_Interp>):Void;
 	public static function Tcl_GetEncodingSearchPath():Ptr;
-	public static function Tcl_GetEnsembleFlags(interp:Ptr, token:Ptr, flagsPtr:Ptr):Int;
-	public static function Tcl_GetEnsembleMappingDict(interp:Ptr, token:Ptr, mapDictPtr:Ptr):Int;
-	public static function Tcl_GetEnsembleNamespace(interp:Ptr, token:Ptr, namespacePtrPtr:Ptr):Int;
-	public static function Tcl_GetEnsembleSubcommandList(interp:Ptr, token:Ptr, subcmdListPtr:Ptr):Int;
-	public static function Tcl_GetEnsembleUnknownHandler(interp:Ptr, token:Ptr, unknownListPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(flagsPtr, 1)
+	public static function Tcl_GetEnsembleFlags(interp:Span<Tcl_Interp>, token:Ptr, flagsPtr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEnsembleMappingDict(interp:Span<Tcl_Interp>, token:Ptr, mapDictPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEnsembleNamespace(interp:Span<Tcl_Interp>, token:Ptr, namespacePtrPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEnsembleSubcommandList(interp:Span<Tcl_Interp>, token:Ptr, subcmdListPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetEnsembleUnknownHandler(interp:Span<Tcl_Interp>, token:Ptr, unknownListPtr:Ptr):Int;
 	public static function Tcl_GetErrno():Int;
-	public static function Tcl_GetGlobalNamespace(interp:Ptr):Ptr;
-	public static function Tcl_GetHostName():CString;
-	public static function Tcl_GetIndexFromObj(interp:Ptr, objPtr:Ptr, tablePtr:Ptr, msg:CString, flags:Int, indexPtr:Ptr):Int;
-	public static function Tcl_GetIndexFromObjStruct(interp:Ptr, objPtr:Ptr, tablePtr:Ptr, offset:Int, msg:CString, flags:Int, indexPtr:Ptr):Int;
-	public static function Tcl_GetInt(interp:Ptr, src:CString, intPtr:Ptr):Int;
-	public static function Tcl_GetIntFromObj(interp:Ptr, objPtr:Ptr, intPtr:Ptr):Int;
-	public static function Tcl_GetInterpPath(askInterp:Ptr, slaveInterp:Ptr):Int;
-	public static function Tcl_GetLongFromObj(interp:Ptr, objPtr:Ptr, longPtr:Ptr):Int;
-	public static function Tcl_GetMaster(interp:Ptr):Ptr;
-	public static function Tcl_GetMathFuncInfo(interp:Ptr, name:CString, numArgsPtr:Ptr, argTypesPtr:Ptr, procPtr:Ptr, clientDataPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetGlobalNamespace(interp:Span<Tcl_Interp>):Ptr;
+	@:hxmc.safe
+	public static function Tcl_GetHostName():String;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(indexPtr, 1)
+	public static function Tcl_GetIndexFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, tablePtr:Ptr, msg:CString, flags:Int, indexPtr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(indexPtr, 1)
+	public static function Tcl_GetIndexFromObjStruct(interp:Span<Tcl_Interp>, objPtr:Ptr, tablePtr:Ptr, offset:Int, msg:CString, flags:Int, indexPtr:Span<Int>):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(intPtr, 1)
+	public static function Tcl_GetInt(interp:Span<Tcl_Interp>, src:String, intPtr:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(intPtr, 1)
+	public static function Tcl_GetIntFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, intPtr:Span<Int>):Int;
+	@:hxmc.len(askInterp, 1)
+	@:hxmc.len(slaveInterp, 1)
+	public static function Tcl_GetInterpPath(askInterp:Span<Tcl_Interp>, slaveInterp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(longPtr, 1)
+	public static function Tcl_GetLongFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, longPtr:Span<I64>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetMaster(interp:Span<Tcl_Interp>):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(numArgsPtr, 1)
+	public static function Tcl_GetMathFuncInfo(interp:Span<Tcl_Interp>, name:CString, numArgsPtr:Span<Int>, argTypesPtr:Ptr, procPtr:Ptr, clientDataPtr:Ptr):Int;
 	public static function Tcl_GetMemoryInfo(dsPtr:Ptr):Void;
-	public static function Tcl_GetNameOfExecutable():CString;
-	public static function Tcl_GetNamespaceUnknownHandler(interp:Ptr, nsPtr:Ptr):Ptr;
-	public static function Tcl_GetObjResult(interp:Ptr):Ptr;
+	@:hxmc.safe
+	public static function Tcl_GetNameOfExecutable():String;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_GetNamespaceUnknownHandler(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetObjResult(interp:Span<Tcl_Interp>):Ptr;
 	public static function Tcl_GetObjType(typeName:CString):Ptr;
-	public static function Tcl_GetOpenFile(interp:Ptr, chanID:CString, forWriting:Int, checkUsage:Int, filePtr:Ptr):Int;
-	public static function Tcl_GetPathType(path:CString):Tcl_PathType;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetOpenFile(interp:Span<Tcl_Interp>, chanID:CString, forWriting:Int, checkUsage:Int, filePtr:Ptr):Int;
+	@:hxmc.safe
+	public static function Tcl_GetPathType(path:String):Tcl_PathType;
 	public static function Tcl_GetRange(objPtr:Ptr, first:Int, last:Int):Ptr;
-	public static function Tcl_GetRegExpFromObj(interp:Ptr, patObj:Ptr, flags:Int):Ptr;
-	public static function Tcl_GetReturnOptions(interp:Ptr, result:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetRegExpFromObj(interp:Span<Tcl_Interp>, patObj:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetReturnOptions(interp:Span<Tcl_Interp>, result:Int):Ptr;
 	public static function Tcl_GetServiceMode():Int;
-	public static function Tcl_GetSlave(interp:Ptr, slaveName:CString):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetSlave(interp:Span<Tcl_Interp>, slaveName:CString):Ptr;
 	public static function Tcl_GetStackedChannel(chan:Ptr):Ptr;
 	public static function Tcl_GetStdChannel(type:Int):Ptr;
 	public static function Tcl_GetString(objPtr:Ptr):Ptr;
-	public static function Tcl_GetStringFromObj(objPtr:Ptr, lengthPtr:Ptr):Ptr;
-	public static function Tcl_GetStringResult(interp:Ptr):CString;
+	@:hxmc.len(lengthPtr, 1)
+	public static function Tcl_GetStringFromObj(objPtr:Ptr, lengthPtr:Span<Int>):Ptr;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetStringResult(interp:Span<Tcl_Interp>):String;
 	public static function Tcl_GetThreadData(keyPtr:Ptr, size:Int):Ptr;
-	public static function Tcl_GetTime(timeBuf:Ptr):Void;
+	@:hxmc.len(timeBuf, 1)
+	public static function Tcl_GetTime(timeBuf:Span<Tcl_Time>):Void;
 	public static function Tcl_GetTopChannel(chan:Ptr):Ptr;
 	public static function Tcl_GetUniChar(objPtr:Ptr, index:Int):UInt16;
 	public static function Tcl_GetUnicode(objPtr:Ptr):Ptr;
-	public static function Tcl_GetUnicodeFromObj(objPtr:Ptr, lengthPtr:Ptr):Ptr;
-	public static function Tcl_GetVar(interp:Ptr, varName:CString, flags:Int):CString;
-	public static function Tcl_GetVar2(interp:Ptr, part1:CString, part2:CString, flags:Int):CString;
-	public static function Tcl_GetVar2Ex(interp:Ptr, part1:CString, part2:CString, flags:Int):Ptr;
-	public static function Tcl_GetVersion(major:Ptr, minor:Ptr, patchLevel:Ptr, type:Ptr):Void;
-	public static function Tcl_GetWideIntFromObj(interp:Ptr, objPtr:Ptr, widePtr:Ptr):Int;
+	@:hxmc.len(lengthPtr, 1)
+	public static function Tcl_GetUnicodeFromObj(objPtr:Ptr, lengthPtr:Span<Int>):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetVar(interp:Span<Tcl_Interp>, varName:CString, flags:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetVar2(interp:Span<Tcl_Interp>, part1:CString, part2:CString, flags:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GetVar2Ex(interp:Span<Tcl_Interp>, part1:CString, part2:CString, flags:Int):Ptr;
+	@:hxmc.len(major, 1)
+	@:hxmc.len(minor, 1)
+	@:hxmc.len(patchLevel, 1)
+	@:hxmc.len(type, 1)
+	public static function Tcl_GetVersion(major:Span<Int>, minor:Span<Int>, patchLevel:Span<Int>, type:Span<Int>):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(widePtr, 1)
+	public static function Tcl_GetWideIntFromObj(interp:Span<Tcl_Interp>, objPtr:Ptr, widePtr:Span<I64>):Int;
 	public static function Tcl_Gets(chan:Ptr, dsPtr:Ptr):Int;
 	public static function Tcl_GetsObj(chan:Ptr, objPtr:Ptr):Int;
-	public static function Tcl_GlobalEval(interp:Ptr, command:CString):Int;
-	public static function Tcl_GlobalEvalObj(interp:Ptr, objPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GlobalEval(interp:Span<Tcl_Interp>, command:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_GlobalEvalObj(interp:Span<Tcl_Interp>, objPtr:Ptr):Int;
 	public static function Tcl_HashStats(tablePtr:Ptr):Ptr;
-	public static function Tcl_HideCommand(interp:Ptr, cmdName:CString, hiddenCmdToken:CString):Int;
-	public static function Tcl_Import(interp:Ptr, nsPtr:Ptr, pattern:CString, allowOverwrite:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_HideCommand(interp:Span<Tcl_Interp>, cmdName:String, hiddenCmdToken:String):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_Import(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>, pattern:String, allowOverwrite:Int):Int;
 	public static function Tcl_IncrRefCount(objPtr:Ptr):Void;
-	public static function Tcl_Init(interp:Ptr):Int;
-	public static function Tcl_InitBignumFromDouble(interp:Ptr, initval:Float, toInit:Ptr):Int;
-	public static function Tcl_InitCustomHashTable(tablePtr:Ptr, keyType:Int, typePtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_Init(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_InitBignumFromDouble(interp:Span<Tcl_Interp>, initval:Float, toInit:Ptr):Int;
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_InitCustomHashTable(tablePtr:Ptr, keyType:Int, typePtr:Span<Tcl_HashKeyType>):Void;
 	public static function Tcl_InitHashTable(tablePtr:Ptr, keyType:Int):Void;
-	public static function Tcl_InitMemory(interp:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_InitMemory(interp:Span<Tcl_Interp>):Void;
 	public static function Tcl_InitNotifier():Ptr;
 	public static function Tcl_InitObjHashTable(tablePtr:Ptr):Void;
-	public static function Tcl_InitStubs(interp:Ptr, version:CString, exact:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_InitStubs(interp:Span<Tcl_Interp>, version:CString, exact:Int):CString;
 	public static function Tcl_InputBlocked(chan:Ptr):Int;
 	public static function Tcl_InputBuffered(chan:Ptr):Int;
-	public static function Tcl_InterpDeleted(interp:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_InterpDeleted(interp:Span<Tcl_Interp>):Int;
 	public static function Tcl_InvalidateStringRep(objPtr:Ptr):Void;
-	public static function Tcl_IsChannelExisting(channelName:CString):Int;
-	public static function Tcl_IsChannelRegistered(interp:Ptr, channel:Ptr):Int;
+	@:hxmc.safe
+	public static function Tcl_IsChannelExisting(channelName:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_IsChannelRegistered(interp:Span<Tcl_Interp>, channel:Ptr):Int;
 	public static function Tcl_IsChannelShared(channel:Ptr):Int;
 	public static function Tcl_IsEnsemble(token:Ptr):Int;
-	public static function Tcl_IsSafe(interp:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_IsSafe(interp:Span<Tcl_Interp>):Int;
 	public static function Tcl_IsShared(objPtr:Ptr):Int;
 	public static function Tcl_IsStandardChannel(channel:Ptr):Int;
 	public static function Tcl_JoinPath(argc:Int, argv:Ptr, resultPtr:Ptr):Ptr;
-	public static function Tcl_JoinThread(threadId:Ptr, result:Ptr):Int;
-	public static function Tcl_LimitAddHandler(interp:Ptr, type:Int, handlerProc:Ptr, clientData:Ptr, deleteProc:Ptr):Void;
-	public static function Tcl_LimitCheck(interp:Ptr):Int;
-	public static function Tcl_LimitExceeded(interp:Ptr):Int;
-	public static function Tcl_LimitGetCommands(interp:Ptr):Int;
-	public static function Tcl_LimitGetGranularity(interp:Ptr, type:Int):Int;
-	public static function Tcl_LimitGetTime(interp:Ptr, timeLimitPtr:Ptr):Void;
-	public static function Tcl_LimitReady(interp:Ptr):Int;
-	public static function Tcl_LimitRemoveHandler(interp:Ptr, type:Int, handlerProc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_LimitSetCommands(interp:Ptr, commandLimit:Int):Void;
-	public static function Tcl_LimitSetGranularity(interp:Ptr, type:Int, granularity:Int):Void;
-	public static function Tcl_LimitSetTime(interp:Ptr, timeLimitPtr:Ptr):Void;
-	public static function Tcl_LimitTypeEnabled(interp:Ptr, type:Int):Int;
-	public static function Tcl_LimitTypeExceeded(interp:Ptr, type:Int):Int;
-	public static function Tcl_LimitTypeReset(interp:Ptr, type:Int):Void;
-	public static function Tcl_LimitTypeSet(interp:Ptr, type:Int):Void;
-	public static function Tcl_LinkVar(interp:Ptr, varName:CString, addr:Ptr, type:Int):Int;
-	public static function Tcl_ListMathFuncs(interp:Ptr, pattern:CString):Ptr;
-	public static function Tcl_ListObjAppendElement(interp:Ptr, listPtr:Ptr, objPtr:Ptr):Int;
-	public static function Tcl_ListObjAppendList(interp:Ptr, listPtr:Ptr, elemListPtr:Ptr):Int;
-	public static function Tcl_ListObjGetElements(interp:Ptr, listPtr:Ptr, objcPtr:Ptr, objvPtr:Ptr):Int;
-	public static function Tcl_ListObjIndex(interp:Ptr, listPtr:Ptr, index:Int, objPtrPtr:Ptr):Int;
-	public static function Tcl_ListObjLength(interp:Ptr, listPtr:Ptr, lengthPtr:Ptr):Int;
+	@:hxmc.len(result, 1)
+	public static function Tcl_JoinThread(threadId:Ptr, result:Span<Int>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(handlerProc, 1)
+	public static function Tcl_LimitAddHandler(interp:Span<Tcl_Interp>, type:Int, handlerProc:Span<Tcl_Interp>, clientData:Ptr, deleteProc:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitCheck(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitExceeded(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitGetCommands(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitGetGranularity(interp:Span<Tcl_Interp>, type:Int):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(timeLimitPtr, 1)
+	public static function Tcl_LimitGetTime(interp:Span<Tcl_Interp>, timeLimitPtr:Span<Tcl_Time>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitReady(interp:Span<Tcl_Interp>):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(handlerProc, 1)
+	public static function Tcl_LimitRemoveHandler(interp:Span<Tcl_Interp>, type:Int, handlerProc:Span<Tcl_Interp>, clientData:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitSetCommands(interp:Span<Tcl_Interp>, commandLimit:Int):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitSetGranularity(interp:Span<Tcl_Interp>, type:Int, granularity:Int):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(timeLimitPtr, 1)
+	public static function Tcl_LimitSetTime(interp:Span<Tcl_Interp>, timeLimitPtr:Span<Tcl_Time>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitTypeEnabled(interp:Span<Tcl_Interp>, type:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitTypeExceeded(interp:Span<Tcl_Interp>, type:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitTypeReset(interp:Span<Tcl_Interp>, type:Int):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LimitTypeSet(interp:Span<Tcl_Interp>, type:Int):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_LinkVar(interp:Span<Tcl_Interp>, varName:CString, addr:Ptr, type:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ListMathFuncs(interp:Span<Tcl_Interp>, pattern:CString):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ListObjAppendElement(interp:Span<Tcl_Interp>, listPtr:Ptr, objPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ListObjAppendList(interp:Span<Tcl_Interp>, listPtr:Ptr, elemListPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(objcPtr, 1)
+	public static function Tcl_ListObjGetElements(interp:Span<Tcl_Interp>, listPtr:Ptr, objcPtr:Span<Int>, objvPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ListObjIndex(interp:Span<Tcl_Interp>, listPtr:Ptr, index:Int, objPtrPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(lengthPtr, 1)
+	public static function Tcl_ListObjLength(interp:Span<Tcl_Interp>, listPtr:Ptr, lengthPtr:Span<Int>):Int;
 	public static function Tcl_ListObjReplace(interp:Ptr, listPtr:Ptr, first:Int, count:Int, objc:Int, objv:Ptr):Int;
 	public static function Tcl_LogCommandInfo(interp:Ptr, script:CString, command:CString, length:Int):Void;
-	public static function Tcl_MacOSXOpenBundleResources(interp:Ptr, bundleName:CString, hasResourceFile:Int, maxPathLen:Int, libraryPath:Ptr):Int;
-	public static function Tcl_MacOSXOpenVersionedBundleResources(interp:Ptr, bundleName:CString, bundleVersion:CString, hasResourceFile:Int, maxPathLen:Int, libraryPath:Ptr):Int;
-	public static function Tcl_Main(argc:Int, argv:Ptr, appInitProc:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_MacOSXOpenBundleResources(interp:Span<Tcl_Interp>, bundleName:CString, hasResourceFile:Int, maxPathLen:Int, libraryPath:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_MacOSXOpenVersionedBundleResources(interp:Span<Tcl_Interp>, bundleName:CString, bundleVersion:CString, hasResourceFile:Int, maxPathLen:Int, libraryPath:Ptr):Int;
+	@:hxmc.len(appInitProc, 1)
+	public static function Tcl_Main(argc:Int, argv:Ptr, appInitProc:Span<Tcl_Interp>):Void;
 	public static function Tcl_MakeFileChannel(handle:Ptr, mode:Int):Ptr;
-	public static function Tcl_MakeSafe(interp:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_MakeSafe(interp:Span<Tcl_Interp>):Int;
 	public static function Tcl_MakeTcpClientChannel(tcpSocket:Ptr):Ptr;
 	public static function Tcl_Merge(argc:Int, argv:Ptr):Ptr;
 	public static function Tcl_MutexFinalize(mutex:Ptr):Void;
@@ -399,139 +697,241 @@ import hxmc.unsafe.UInt16;
 	public static function Tcl_NewStringObj(bytes:CString, length:Int):Ptr;
 	public static function Tcl_NewUnicodeObj(unicode:Ptr, numChars:Int):Ptr;
 	public static function Tcl_NewWideIntObj(wideValue:I64):Ptr;
-	public static function Tcl_NextHashEntry(searchPtr:Ptr):Ptr;
+	@:hxmc.len(searchPtr, 1)
+	public static function Tcl_NextHashEntry(searchPtr:Span<Tcl_HashSearch>):Ptr;
 	public static function Tcl_NotifyChannel(channel:Ptr, mask:Int):Void;
-	public static function Tcl_NumUtfChars(src:CString, length:Int):Int;
-	public static function Tcl_ObjGetVar2(interp:Ptr, part1Ptr:Ptr, part2Ptr:Ptr, flags:Int):Ptr;
-	public static function Tcl_ObjSetVar2(interp:Ptr, part1Ptr:Ptr, part2Ptr:Ptr, newValuePtr:Ptr, flags:Int):Ptr;
-	public static function Tcl_OpenCommandChannel(interp:Ptr, argc:Int, argv:Ptr, flags:Int):Ptr;
-	public static function Tcl_OpenFileChannel(interp:Ptr, fileName:CString, modeString:CString, permissions:Int):Ptr;
-	public static function Tcl_OpenTcpClient(interp:Ptr, port:Int, address:CString, myaddr:CString, myport:Int, async:Int):Ptr;
-	public static function Tcl_OpenTcpServer(interp:Ptr, port:Int, host:CString, acceptProc:Ptr, callbackData:Ptr):Ptr;
+	@:hxmc.safe
+	public static function Tcl_NumUtfChars(src:String, length:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ObjGetVar2(interp:Span<Tcl_Interp>, part1Ptr:Ptr, part2Ptr:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ObjSetVar2(interp:Span<Tcl_Interp>, part1Ptr:Ptr, part2Ptr:Ptr, newValuePtr:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_OpenCommandChannel(interp:Span<Tcl_Interp>, argc:Int, argv:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_OpenFileChannel(interp:Span<Tcl_Interp>, fileName:CString, modeString:CString, permissions:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_OpenTcpClient(interp:Span<Tcl_Interp>, port:Int, address:CString, myaddr:CString, myport:Int, async:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_OpenTcpServer(interp:Span<Tcl_Interp>, port:Int, host:CString, acceptProc:Ptr, callbackData:Ptr):Ptr;
 	public static function Tcl_OutputBuffered(chan:Ptr):Int;
 	public static function Tcl_PanicVA(format:CString, argList:Ptr):Void;
 	public static function Tcl_ParseBraces(interp:Ptr, start:CString, numBytes:Int, parsePtr:Ptr, append:Int, termPtr:Ptr):Int;
 	public static function Tcl_ParseCommand(interp:Ptr, start:CString, numBytes:Int, nested:Int, parsePtr:Ptr):Int;
 	public static function Tcl_ParseExpr(interp:Ptr, start:CString, numBytes:Int, parsePtr:Ptr):Int;
 	public static function Tcl_ParseQuotedString(interp:Ptr, start:CString, numBytes:Int, parsePtr:Ptr, append:Int, termPtr:Ptr):Int;
-	public static function Tcl_ParseVar(interp:Ptr, start:CString, termPtr:Ptr):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ParseVar(interp:Span<Tcl_Interp>, start:CString, termPtr:Ptr):CString;
 	public static function Tcl_ParseVarName(interp:Ptr, start:CString, numBytes:Int, parsePtr:Ptr, append:Int):Int;
-	public static function Tcl_PkgInitStubsCheck(interp:Ptr, version:CString, exact:Int):CString;
-	public static function Tcl_PkgPresent(interp:Ptr, name:CString, version:CString, exact:Int):CString;
-	public static function Tcl_PkgPresentEx(interp:Ptr, name:CString, version:CString, exact:Int, clientDataPtr:Ptr):CString;
-	public static function Tcl_PkgProvide(interp:Ptr, name:CString, version:CString):Int;
-	public static function Tcl_PkgProvideEx(interp:Ptr, name:CString, version:CString, clientData:Ptr):Int;
-	public static function Tcl_PkgRequire(interp:Ptr, name:CString, version:CString, exact:Int):CString;
-	public static function Tcl_PkgRequireEx(interp:Ptr, name:CString, version:CString, exact:Int, clientDataPtr:Ptr):CString;
-	public static function Tcl_PkgRequireProc(interp:Ptr, name:CString, objc:Int, objv:Ptr, clientDataPtr:Ptr):Int;
-	public static function Tcl_PosixError(interp:Ptr):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgInitStubsCheck(interp:Span<Tcl_Interp>, version:CString, exact:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgPresent(interp:Span<Tcl_Interp>, name:CString, version:CString, exact:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgPresentEx(interp:Span<Tcl_Interp>, name:CString, version:CString, exact:Int, clientDataPtr:Ptr):CString;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgProvide(interp:Span<Tcl_Interp>, name:String, version:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgProvideEx(interp:Span<Tcl_Interp>, name:CString, version:CString, clientData:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgRequire(interp:Span<Tcl_Interp>, name:CString, version:CString, exact:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgRequireEx(interp:Span<Tcl_Interp>, name:CString, version:CString, exact:Int, clientDataPtr:Ptr):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PkgRequireProc(interp:Span<Tcl_Interp>, name:CString, objc:Int, objv:Ptr, clientDataPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PosixError(interp:Span<Tcl_Interp>):String;
 	public static function Tcl_Preserve(data:Ptr):Void;
-	public static function Tcl_PrintDouble(interp:Ptr, value:Float, dst:Ptr):Void;
-	public static function Tcl_ProcObjCmd(clientData:Ptr, interp:Ptr, objc:Int, objv:Ptr):Int;
-	public static function Tcl_PutEnv(assignment:CString):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_PrintDouble(interp:Span<Tcl_Interp>, value:Float, dst:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ProcObjCmd(clientData:Ptr, interp:Span<Tcl_Interp>, objc:Int, objv:Ptr):Int;
+	@:hxmc.safe
+	public static function Tcl_PutEnv(assignment:String):Int;
 	public static function Tcl_QueryTimeProc(getProc:Ptr, scaleProc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_QueueEvent(evPtr:Ptr, position:Tcl_QueuePosition):Void;
+	@:hxmc.len(evPtr, 1)
+	public static function Tcl_QueueEvent(evPtr:Span<Tcl_Event>, position:Tcl_QueuePosition):Void;
 	public static function Tcl_Read(chan:Ptr, bufPtr:Ptr, toRead:Int):Int;
 	public static function Tcl_ReadChars(channel:Ptr, objPtr:Ptr, charsToRead:Int, appendFlag:Int):Int;
 	public static function Tcl_ReadRaw(chan:Ptr, dst:Ptr, bytesToRead:Int):Int;
 	public static function Tcl_Realloc(ptr:Ptr, size:Int):Ptr;
 	public static function Tcl_ReapDetachedProcs():Void;
-	public static function Tcl_RecordAndEval(interp:Ptr, cmd:CString, flags:Int):Int;
-	public static function Tcl_RecordAndEvalObj(interp:Ptr, cmdPtr:Ptr, flags:Int):Int;
-	public static function Tcl_RegExpCompile(interp:Ptr, pattern:CString):Ptr;
-	public static function Tcl_RegExpExec(interp:Ptr, regexp:Ptr, text:CString, start:CString):Int;
-	public static function Tcl_RegExpExecObj(interp:Ptr, regexp:Ptr, textObj:Ptr, offset:Int, nmatches:Int, flags:Int):Int;
-	public static function Tcl_RegExpGetInfo(regexp:Ptr, infoPtr:Ptr):Void;
-	public static function Tcl_RegExpMatch(interp:Ptr, text:CString, pattern:CString):Int;
-	public static function Tcl_RegExpMatchObj(interp:Ptr, textObj:Ptr, patternObj:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RecordAndEval(interp:Span<Tcl_Interp>, cmd:String, flags:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RecordAndEvalObj(interp:Span<Tcl_Interp>, cmdPtr:Ptr, flags:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegExpCompile(interp:Span<Tcl_Interp>, pattern:CString):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegExpExec(interp:Span<Tcl_Interp>, regexp:Ptr, text:CString, start:CString):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegExpExecObj(interp:Span<Tcl_Interp>, regexp:Ptr, textObj:Ptr, offset:Int, nmatches:Int, flags:Int):Int;
+	@:hxmc.len(infoPtr, 1)
+	public static function Tcl_RegExpGetInfo(regexp:Ptr, infoPtr:Span<Tcl_RegExpInfo>):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegExpMatch(interp:Span<Tcl_Interp>, text:String, pattern:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegExpMatchObj(interp:Span<Tcl_Interp>, textObj:Ptr, patternObj:Ptr):Int;
 	public static function Tcl_RegExpRange(regexp:Ptr, index:Int, startPtr:Ptr, endPtr:Ptr):Void;
-	public static function Tcl_RegisterChannel(interp:Ptr, chan:Ptr):Void;
-	public static function Tcl_RegisterConfig(interp:Ptr, pkgName:CString, configuration:Ptr, valEncoding:CString):Void;
-	public static function Tcl_RegisterObjType(typePtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RegisterChannel(interp:Span<Tcl_Interp>, chan:Ptr):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(configuration, 1)
+	public static function Tcl_RegisterConfig(interp:Span<Tcl_Interp>, pkgName:String, configuration:Span<Tcl_Config>, valEncoding:String):Void;
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_RegisterObjType(typePtr:Span<Tcl_ObjType>):Void;
 	public static function Tcl_Release(clientData:Ptr):Void;
-	public static function Tcl_ResetResult(interp:Ptr):Void;
-	public static function Tcl_RestoreInterpState(interp:Ptr, state:Ptr):Int;
-	public static function Tcl_RestoreResult(interp:Ptr, statePtr:Ptr):Void;
-	public static function Tcl_SaveInterpState(interp:Ptr, status:Int):Ptr;
-	public static function Tcl_SaveResult(interp:Ptr, statePtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_ResetResult(interp:Span<Tcl_Interp>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RestoreInterpState(interp:Span<Tcl_Interp>, state:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_RestoreResult(interp:Span<Tcl_Interp>, statePtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SaveInterpState(interp:Span<Tcl_Interp>, status:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SaveResult(interp:Span<Tcl_Interp>, statePtr:Ptr):Void;
 	public static function Tcl_ScanCountedElement(str:CString, length:Int, flagPtr:Ptr):Int;
-	public static function Tcl_ScanElement(str:CString, flagPtr:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(flagPtr, 1)
+	public static function Tcl_ScanElement(str:String, flagPtr:Span<Int>):Int;
 	public static function Tcl_Seek(chan:Ptr, offset:I64, mode:Int):I64;
 	public static function Tcl_SeekOld(chan:Ptr, offset:Int, mode:Int):Int;
 	public static function Tcl_ServiceAll():Int;
 	public static function Tcl_ServiceEvent(flags:Int):Int;
 	public static function Tcl_ServiceModeHook(mode:Int):Void;
-	public static function Tcl_SetAssocData(interp:Ptr, name:CString, proc:Ptr, clientData:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_SetAssocData(interp:Span<Tcl_Interp>, name:CString, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
 	public static function Tcl_SetBignumObj(obj:Ptr, value:Ptr):Void;
 	public static function Tcl_SetBooleanObj(objPtr:Ptr, boolValue:Int):Void;
 	public static function Tcl_SetByteArrayLength(objPtr:Ptr, length:Int):Ptr;
 	public static function Tcl_SetByteArrayObj(objPtr:Ptr, bytes:Ptr, length:Int):Void;
 	public static function Tcl_SetChannelBufferSize(chan:Ptr, sz:Int):Void;
 	public static function Tcl_SetChannelError(chan:Ptr, msg:Ptr):Void;
-	public static function Tcl_SetChannelErrorInterp(interp:Ptr, msg:Ptr):Void;
-	public static function Tcl_SetChannelOption(interp:Ptr, chan:Ptr, optionName:CString, newValue:CString):Int;
-	public static function Tcl_SetCommandInfo(interp:Ptr, cmdName:CString, infoPtr:Ptr):Int;
-	public static function Tcl_SetCommandInfoFromToken(token:Ptr, infoPtr:Ptr):Int;
-	public static function Tcl_SetDefaultEncodingDir(path:CString):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetChannelErrorInterp(interp:Span<Tcl_Interp>, msg:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetChannelOption(interp:Span<Tcl_Interp>, chan:Ptr, optionName:CString, newValue:CString):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(infoPtr, 1)
+	public static function Tcl_SetCommandInfo(interp:Span<Tcl_Interp>, cmdName:String, infoPtr:ReadOnlySpan<Tcl_CmdInfo>):Int;
+	@:hxmc.len(infoPtr, 1)
+	public static function Tcl_SetCommandInfoFromToken(token:Ptr, infoPtr:ReadOnlySpan<Tcl_CmdInfo>):Int;
+	@:hxmc.safe
+	public static function Tcl_SetDefaultEncodingDir(path:String):Void;
 	public static function Tcl_SetDoubleObj(objPtr:Ptr, doubleValue:Float):Void;
 	public static function Tcl_SetEncodingSearchPath(searchPath:Ptr):Int;
-	public static function Tcl_SetEnsembleFlags(interp:Ptr, token:Ptr, flags:Int):Int;
-	public static function Tcl_SetEnsembleMappingDict(interp:Ptr, token:Ptr, mapDict:Ptr):Int;
-	public static function Tcl_SetEnsembleSubcommandList(interp:Ptr, token:Ptr, subcmdList:Ptr):Int;
-	public static function Tcl_SetEnsembleUnknownHandler(interp:Ptr, token:Ptr, unknownList:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetEnsembleFlags(interp:Span<Tcl_Interp>, token:Ptr, flags:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetEnsembleMappingDict(interp:Span<Tcl_Interp>, token:Ptr, mapDict:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetEnsembleSubcommandList(interp:Span<Tcl_Interp>, token:Ptr, subcmdList:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetEnsembleUnknownHandler(interp:Span<Tcl_Interp>, token:Ptr, unknownList:Ptr):Int;
 	public static function Tcl_SetErrno(err:Int):Void;
-	public static function Tcl_SetErrorCodeVA(interp:Ptr, argList:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetErrorCodeVA(interp:Span<Tcl_Interp>, argList:Ptr):Void;
 	public static function Tcl_SetExitProc(proc:Ptr):Ptr;
 	public static function Tcl_SetIntObj(objPtr:Ptr, intValue:Int):Void;
 	public static function Tcl_SetListObj(objPtr:Ptr, objc:Int, objv:Ptr):Void;
 	public static function Tcl_SetLongObj(objPtr:Ptr, longValue:I64):Void;
 	public static function Tcl_SetMainLoop(proc:Ptr):Void;
-	public static function Tcl_SetMaxBlockTime(timePtr:Ptr):Void;
-	public static function Tcl_SetNamespaceUnknownHandler(interp:Ptr, nsPtr:Ptr, handlerPtr:Ptr):Int;
-	public static function Tcl_SetNotifier(notifierProcPtr:Ptr):Void;
-	public static function Tcl_SetObjErrorCode(interp:Ptr, errorObjPtr:Ptr):Void;
+	@:hxmc.len(timePtr, 1)
+	public static function Tcl_SetMaxBlockTime(timePtr:Span<Tcl_Time>):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(nsPtr, 1)
+	public static function Tcl_SetNamespaceUnknownHandler(interp:Span<Tcl_Interp>, nsPtr:Span<Tcl_Namespace>, handlerPtr:Ptr):Int;
+	@:hxmc.len(notifierProcPtr, 1)
+	public static function Tcl_SetNotifier(notifierProcPtr:Span<Tcl_NotifierProcs>):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetObjErrorCode(interp:Span<Tcl_Interp>, errorObjPtr:Ptr):Void;
 	public static function Tcl_SetObjLength(objPtr:Ptr, length:Int):Void;
-	public static function Tcl_SetObjResult(interp:Ptr, resultObjPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetObjResult(interp:Span<Tcl_Interp>, resultObjPtr:Ptr):Void;
 	public static function Tcl_SetPanicProc(panicProc:Ptr):Void;
-	public static function Tcl_SetRecursionLimit(interp:Ptr, depth:Int):Int;
-	public static function Tcl_SetResult(interp:Ptr, result:Ptr, freeProc:Ptr):Void;
-	public static function Tcl_SetReturnOptions(interp:Ptr, options:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetRecursionLimit(interp:Span<Tcl_Interp>, depth:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetResult(interp:Span<Tcl_Interp>, result:Ptr, freeProc:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetReturnOptions(interp:Span<Tcl_Interp>, options:Ptr):Int;
 	public static function Tcl_SetServiceMode(mode:Int):Int;
 	public static function Tcl_SetStdChannel(channel:Ptr, type:Int):Void;
 	public static function Tcl_SetStringObj(objPtr:Ptr, bytes:CString, length:Int):Void;
-	public static function Tcl_SetSystemEncoding(interp:Ptr, name:CString):Int;
-	public static function Tcl_SetTimeProc(getProc:Ptr, scaleProc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_SetTimer(timePtr:Ptr):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetSystemEncoding(interp:Span<Tcl_Interp>, name:String):Int;
+	@:hxmc.len(getProc, 1)
+	@:hxmc.len(scaleProc, 1)
+	public static function Tcl_SetTimeProc(getProc:Span<Tcl_Time>, scaleProc:Span<Tcl_Time>, clientData:Ptr):Void;
+	@:hxmc.len(timePtr, 1)
+	public static function Tcl_SetTimer(timePtr:Span<Tcl_Time>):Void;
 	public static function Tcl_SetUnicodeObj(objPtr:Ptr, unicode:Ptr, numChars:Int):Void;
-	public static function Tcl_SetVar(interp:Ptr, varName:CString, newValue:CString, flags:Int):CString;
-	public static function Tcl_SetVar2(interp:Ptr, part1:CString, part2:CString, newValue:CString, flags:Int):CString;
-	public static function Tcl_SetVar2Ex(interp:Ptr, part1:CString, part2:CString, newValuePtr:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetVar(interp:Span<Tcl_Interp>, varName:CString, newValue:CString, flags:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetVar2(interp:Span<Tcl_Interp>, part1:CString, part2:CString, newValue:CString, flags:Int):CString;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SetVar2Ex(interp:Span<Tcl_Interp>, part1:CString, part2:CString, newValuePtr:Ptr, flags:Int):Ptr;
 	public static function Tcl_SetWideIntObj(objPtr:Ptr, wideValue:I64):Void;
-	public static function Tcl_SignalId(sig:Int):CString;
-	public static function Tcl_SignalMsg(sig:Int):CString;
+	@:hxmc.safe
+	public static function Tcl_SignalId(sig:Int):String;
+	@:hxmc.safe
+	public static function Tcl_SignalMsg(sig:Int):String;
 	public static function Tcl_Sleep(ms:Int):Void;
-	public static function Tcl_SourceRCFile(interp:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SourceRCFile(interp:Span<Tcl_Interp>):Void;
 	public static function Tcl_SpliceChannel(channel:Ptr):Void;
-	public static function Tcl_SplitList(interp:Ptr, listStr:CString, argcPtr:Ptr, argvPtr:Ptr):Int;
-	public static function Tcl_SplitPath(path:CString, argcPtr:Ptr, argvPtr:Ptr):Void;
-	public static function Tcl_StackChannel(interp:Ptr, typePtr:Ptr, instanceData:Ptr, mask:Int, prevChan:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(argcPtr, 1)
+	public static function Tcl_SplitList(interp:Span<Tcl_Interp>, listStr:CString, argcPtr:Span<Int>, argvPtr:Ptr):Int;
+	@:hxmc.len(argcPtr, 1)
+	public static function Tcl_SplitPath(path:CString, argcPtr:Span<Int>, argvPtr:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(typePtr, 1)
+	public static function Tcl_StackChannel(interp:Span<Tcl_Interp>, typePtr:Span<Tcl_ChannelType>, instanceData:Ptr, mask:Int, prevChan:Ptr):Ptr;
 	public static function Tcl_Stat(path:CString, bufPtr:Ptr):Int;
-	public static function Tcl_StaticPackage(interp:Ptr, pkgName:CString, initProc:Ptr, safeInitProc:Ptr):Void;
-	public static function Tcl_StringCaseMatch(str:CString, pattern:CString, nocase:Int):Int;
-	public static function Tcl_StringMatch(str:CString, pattern:CString):Int;
-	public static function Tcl_SubstObj(interp:Ptr, objPtr:Ptr, flags:Int):Ptr;
-	public static function Tcl_TakeBignumFromObj(interp:Ptr, obj:Ptr, value:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(initProc, 1)
+	@:hxmc.len(safeInitProc, 1)
+	public static function Tcl_StaticPackage(interp:Span<Tcl_Interp>, pkgName:String, initProc:Span<Tcl_Interp>, safeInitProc:Span<Tcl_Interp>):Void;
+	@:hxmc.safe
+	public static function Tcl_StringCaseMatch(str:String, pattern:String, nocase:Int):Int;
+	@:hxmc.safe
+	public static function Tcl_StringMatch(str:String, pattern:String):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_SubstObj(interp:Span<Tcl_Interp>, objPtr:Ptr, flags:Int):Ptr;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_TakeBignumFromObj(interp:Span<Tcl_Interp>, obj:Ptr, value:Ptr):Int;
 	public static function Tcl_Tell(chan:Ptr):I64;
 	public static function Tcl_TellOld(chan:Ptr):Int;
 	public static function Tcl_ThreadAlert(threadId:Ptr):Void;
-	public static function Tcl_ThreadQueueEvent(threadId:Ptr, evPtr:Ptr, position:Tcl_QueuePosition):Void;
-	public static function Tcl_TraceCommand(interp:Ptr, varName:CString, flags:Int, proc:Ptr, clientData:Ptr):Int;
-	public static function Tcl_TraceVar(interp:Ptr, varName:CString, flags:Int, proc:Ptr, clientData:Ptr):Int;
-	public static function Tcl_TraceVar2(interp:Ptr, part1:CString, part2:CString, flags:Int, proc:Ptr, clientData:Ptr):Int;
-	public static function Tcl_TranslateFileName(interp:Ptr, name:CString, bufferPtr:Ptr):Ptr;
+	@:hxmc.len(evPtr, 1)
+	public static function Tcl_ThreadQueueEvent(threadId:Ptr, evPtr:Span<Tcl_Event>, position:Tcl_QueuePosition):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_TraceCommand(interp:Span<Tcl_Interp>, varName:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_TraceVar(interp:Span<Tcl_Interp>, varName:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_TraceVar2(interp:Span<Tcl_Interp>, part1:CString, part2:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_TranslateFileName(interp:Span<Tcl_Interp>, name:CString, bufferPtr:Ptr):Ptr;
 	public static function Tcl_TruncateChannel(chan:Ptr, length:I64):Int;
 	public static function Tcl_Ungets(chan:Ptr, str:CString, len:Int, atHead:Int):Int;
-	public static function Tcl_UniCharAtIndex(src:CString, index:Int):UInt16;
+	@:hxmc.safe
+	public static function Tcl_UniCharAtIndex(src:String, index:Int):UInt16;
 	public static function Tcl_UniCharCaseMatch(uniStr:Ptr, uniPattern:Ptr, nocase:Int):Int;
 	public static function Tcl_UniCharIsAlnum(ch:Int):Int;
 	public static function Tcl_UniCharIsAlpha(ch:Int):Int;
@@ -552,44 +952,81 @@ import hxmc.unsafe.UInt16;
 	public static function Tcl_UniCharToUpper(ch:Int):UInt16;
 	public static function Tcl_UniCharToUtf(ch:Int, buf:Ptr):Int;
 	public static function Tcl_UniCharToUtfDString(uniStr:Ptr, uniLength:Int, dsPtr:Ptr):Ptr;
-	public static function Tcl_UnlinkVar(interp:Ptr, varName:CString):Void;
-	public static function Tcl_UnregisterChannel(interp:Ptr, chan:Ptr):Int;
-	public static function Tcl_UnsetVar(interp:Ptr, varName:CString, flags:Int):Int;
-	public static function Tcl_UnsetVar2(interp:Ptr, part1:CString, part2:CString, flags:Int):Int;
-	public static function Tcl_UnstackChannel(interp:Ptr, chan:Ptr):Int;
-	public static function Tcl_UntraceCommand(interp:Ptr, varName:CString, flags:Int, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_UntraceVar(interp:Ptr, varName:CString, flags:Int, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_UntraceVar2(interp:Ptr, part1:CString, part2:CString, flags:Int, proc:Ptr, clientData:Ptr):Void;
-	public static function Tcl_UpVar(interp:Ptr, frameName:CString, varName:CString, localName:CString, flags:Int):Int;
-	public static function Tcl_UpVar2(interp:Ptr, frameName:CString, part1:CString, part2:CString, localName:CString, flags:Int):Int;
-	public static function Tcl_UpdateLinkedVar(interp:Ptr, varName:CString):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UnlinkVar(interp:Span<Tcl_Interp>, varName:String):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UnregisterChannel(interp:Span<Tcl_Interp>, chan:Ptr):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UnsetVar(interp:Span<Tcl_Interp>, varName:String, flags:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UnsetVar2(interp:Span<Tcl_Interp>, part1:String, part2:String, flags:Int):Int;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UnstackChannel(interp:Span<Tcl_Interp>, chan:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_UntraceCommand(interp:Span<Tcl_Interp>, varName:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_UntraceVar(interp:Span<Tcl_Interp>, varName:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(proc, 1)
+	public static function Tcl_UntraceVar2(interp:Span<Tcl_Interp>, part1:CString, part2:CString, flags:Int, proc:Span<Tcl_Interp>, clientData:Ptr):Void;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UpVar(interp:Span<Tcl_Interp>, frameName:String, varName:String, localName:String, flags:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UpVar2(interp:Span<Tcl_Interp>, frameName:String, part1:String, part2:String, localName:String, flags:Int):Int;
+	@:hxmc.safe
+	@:hxmc.len(interp, 1)
+	public static function Tcl_UpdateLinkedVar(interp:Span<Tcl_Interp>, varName:String):Void;
 	public static function Tcl_UtfAtIndex(src:CString, index:Int):CString;
-	public static function Tcl_UtfBackslash(src:CString, readPtr:Ptr, dst:Ptr):Int;
-	public static function Tcl_UtfCharComplete(src:CString, length:Int):Int;
+	@:hxmc.len(readPtr, 1)
+	public static function Tcl_UtfBackslash(src:CString, readPtr:Span<Int>, dst:Ptr):Int;
+	@:hxmc.safe
+	public static function Tcl_UtfCharComplete(src:String, length:Int):Int;
 	public static function Tcl_UtfFindFirst(src:CString, ch:Int):CString;
 	public static function Tcl_UtfFindLast(src:CString, ch:Int):CString;
-	public static function Tcl_UtfNcasecmp(s1:CString, s2:CString, n:I64):Int;
-	public static function Tcl_UtfNcmp(s1:CString, s2:CString, n:I64):Int;
+	@:hxmc.safe
+	public static function Tcl_UtfNcasecmp(s1:String, s2:String, n:I64):Int;
+	@:hxmc.safe
+	public static function Tcl_UtfNcmp(s1:String, s2:String, n:I64):Int;
 	public static function Tcl_UtfNext(src:CString):CString;
 	public static function Tcl_UtfPrev(src:CString, start:CString):CString;
-	public static function Tcl_UtfToExternal(interp:Ptr, encoding:Ptr, src:CString, srcLen:Int, flags:Int, statePtr:Ptr, dst:Ptr, dstLen:Int, srcReadPtr:Ptr, dstWrotePtr:Ptr, dstCharsPtr:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(srcReadPtr, 1)
+	@:hxmc.len(dstWrotePtr, 1)
+	@:hxmc.len(dstCharsPtr, 1)
+	public static function Tcl_UtfToExternal(interp:Span<Tcl_Interp>, encoding:Ptr, src:CString, srcLen:Int, flags:Int, statePtr:Ptr, dst:Ptr, dstLen:Int, srcReadPtr:Span<Int>, dstWrotePtr:Span<Int>, dstCharsPtr:Span<Int>):Int;
 	public static function Tcl_UtfToExternalDString(encoding:Ptr, src:CString, srcLen:Int, dsPtr:Ptr):Ptr;
 	public static function Tcl_UtfToLower(src:Ptr):Int;
 	public static function Tcl_UtfToTitle(src:Ptr):Int;
 	public static function Tcl_UtfToUniChar(src:CString, chPtr:Ptr):Int;
 	public static function Tcl_UtfToUniCharDString(src:CString, length:Int, dsPtr:Ptr):Ptr;
 	public static function Tcl_UtfToUpper(src:Ptr):Int;
-	public static function Tcl_ValidateAllMemory(file:CString, line:Int):Void;
-	public static function Tcl_VarEvalVA(interp:Ptr, argList:Ptr):Int;
-	public static function Tcl_VarTraceInfo(interp:Ptr, varName:CString, flags:Int, procPtr:Ptr, prevClientData:Ptr):Ptr;
-	public static function Tcl_VarTraceInfo2(interp:Ptr, part1:CString, part2:CString, flags:Int, procPtr:Ptr, prevClientData:Ptr):Ptr;
-	public static function Tcl_WaitForEvent(timePtr:Ptr):Int;
-	public static function Tcl_WaitPid(pid:Ptr, statPtr:Ptr, options:Int):Ptr;
+	@:hxmc.safe
+	public static function Tcl_ValidateAllMemory(file:String, line:Int):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_VarEvalVA(interp:Span<Tcl_Interp>, argList:Ptr):Int;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(procPtr, 1)
+	public static function Tcl_VarTraceInfo(interp:Span<Tcl_Interp>, varName:CString, flags:Int, procPtr:Span<Tcl_Interp>, prevClientData:Ptr):Ptr;
+	@:hxmc.len(interp, 1)
+	@:hxmc.len(procPtr, 1)
+	public static function Tcl_VarTraceInfo2(interp:Span<Tcl_Interp>, part1:CString, part2:CString, flags:Int, procPtr:Span<Tcl_Interp>, prevClientData:Ptr):Ptr;
+	@:hxmc.len(timePtr, 1)
+	public static function Tcl_WaitForEvent(timePtr:Span<Tcl_Time>):Int;
+	@:hxmc.len(statPtr, 1)
+	public static function Tcl_WaitPid(pid:Ptr, statPtr:Span<Int>, options:Int):Ptr;
 	public static function Tcl_Write(chan:Ptr, s:CString, slen:Int):Int;
 	public static function Tcl_WriteChars(chan:Ptr, src:CString, srcLen:Int):Int;
 	public static function Tcl_WriteObj(chan:Ptr, objPtr:Ptr):Int;
 	public static function Tcl_WriteRaw(chan:Ptr, src:CString, srcLen:Int):Int;
-	public static function Tcl_WrongNumArgs(interp:Ptr, objc:Int, objv:Ptr, message:CString):Void;
+	@:hxmc.len(interp, 1)
+	public static function Tcl_WrongNumArgs(interp:Span<Tcl_Interp>, objc:Int, objv:Ptr, message:CString):Void;
 	public static var tclPlatStubsPtr : Ptr;
 	public static var tclStubsPtr : Ptr;
 }

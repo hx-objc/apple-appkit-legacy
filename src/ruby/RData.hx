@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var dmark : Ptr;
 	public var dfree : Ptr;
 	public var data : Ptr;
+	@:hxmc.unsafe
 	public inline function new(basic:RBasic, dmark:Ptr, dfree:Ptr, data:Ptr) {
 		this.basic = basic;
 		this.dmark = dmark;

@@ -4,7 +4,8 @@ package replaykit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("RPBroadcastActivityControllerDelegate") @:deprecated extern interface RPBroadcastActivityControllerDelegate extends NSObjectProtocol {
+@:hxmc.objc("RPBroadcastActivityControllerDelegate") @:deprecated @:hxmc.available(macos >= 11.0) extern interface RPBroadcastActivityControllerDelegate extends NSObjectProtocol {
 	@:deprecated
+	@:hxmc.available(macos >= 11.0)
 	function broadcastActivityController(broadcastActivityController:RPBroadcastActivityController, didFinishWithBroadcastController:Null<RPBroadcastController>, error:Null<NSError>):Void;
 }

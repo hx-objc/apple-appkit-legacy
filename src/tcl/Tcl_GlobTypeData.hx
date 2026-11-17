@@ -8,6 +8,7 @@ import hxmc.unsafe.Ptr;
 	public var perm : Int;
 	public var macType : Ptr;
 	public var macCreator : Ptr;
+	@:hxmc.unsafe
 	public inline function new(type:Int, perm:Int, macType:Ptr, macCreator:Ptr) {
 		this.type = type;
 		this.perm = perm;

@@ -11,6 +11,7 @@ import hxmc.unsafe.UInt16;
 	public var Format : UInt16;
 	public var VRefNum : Int16;
 	public var ParID : Int;
+	@:hxmc.unsafe
 	public inline function new(FileName:Ptr, FileNameType:UInt16, Format:UInt16, VRefNum:Int16, ParID:Int) {
 		this.FileName = FileName;
 		this.FileNameType = FileNameType;

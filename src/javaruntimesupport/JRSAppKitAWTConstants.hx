@@ -4,8 +4,12 @@ package javaruntimesupport;
 import foundation.NSString;
 
 final class JRSAppKitAWTConstants {
+	@:hxmc.unsafe(gc)
 	public static final JRSAppNameKey : NSString = cast hxmc.objc.Strings.toNSString("JRSAppNameKey");
+	@:hxmc.unsafe(gc)
 	public static final JRSAppIsCommandLineKey : NSString = cast hxmc.objc.Strings.toNSString("JRSAppIsCommandLineKey");
+	@:hxmc.unsafe(gc)
 	public static final JRSAppIsUIElementKey : NSString = cast hxmc.objc.Strings.toNSString("JRSAppIsUIElementKey");
+	@:hxmc.unsafe(gc)
 	public static final JRSAppIsBackgroundOnlyKey : NSString = cast hxmc.objc.Strings.toNSString("JRSAppIsBackgroundOnlyKey");
 }

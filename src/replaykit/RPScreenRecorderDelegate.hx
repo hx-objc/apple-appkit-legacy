@@ -4,11 +4,13 @@ package replaykit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("RPScreenRecorderDelegate") @:deprecated extern interface RPScreenRecorderDelegate extends NSObjectProtocol {
+@:hxmc.objc("RPScreenRecorderDelegate") @:deprecated @:hxmc.available(macos >= 11.0) extern interface RPScreenRecorderDelegate extends NSObjectProtocol {
 	@:deprecated
+	@:hxmc.available(macos >= 11.0)
 	@:optional
 	function screenRecorder(screenRecorder:RPScreenRecorder, didStopRecordingWithPreviewViewController:Null<RPPreviewViewController>, error:Null<NSError>):Void;
 	@:deprecated
+	@:hxmc.available(macos >= 11.0)
 	@:optional
 	function screenRecorderDidChangeAvailability(screenRecorder:RPScreenRecorder):Void;
 }

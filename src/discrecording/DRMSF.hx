@@ -13,6 +13,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.framework("DiscRecording") @:hxmc.objc extern class DRMSF extends NSNumber {
 	static function alloc():DRMSF;
 	@:hxmc.framework("GameController")
+	@:hxmc.available(macos >= 14.3, ios >= 17.4, maccatalyst >= 17.4)
 	static function valueWithGCPoint2(point:GCPoint2):DRMSF;
 	static function msf():DRMSF;
 	static function msfWithFrames(frames:Int):DRMSF;

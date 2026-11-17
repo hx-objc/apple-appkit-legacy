@@ -2,6 +2,8 @@
 package directoryservice;
 
 import foundation.NSDictionary;
+import hxmc.ReadOnlySpan;
+import hxmc.Span;
 import hxmc.unsafe.CString;
 import hxmc.unsafe.Ptr;
 
@@ -23,7 +25,8 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsAppendStringToListAlloc(inDirReferences:Int, inDataList:Ptr, inCString:CString):TDirStatus;
 	@:deprecated
-	public static function dsBuildFromPath(inDirReference:Int, inPathCString:CString, inPathSeparatorCString:CString):TDataList;
+	@:hxmc.safe
+	public static function dsBuildFromPath(inDirReference:Int, inPathCString:String, inPathSeparatorCString:String):TDataList;
 	@:deprecated
 	public static function dsBuildListFromPathAlloc(inDirReference:Int, inDataList:Ptr, inPathCString:CString, inPathSeparatorCString:CString):TDirStatus;
 	@:deprecated
@@ -43,13 +46,15 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsCreateRecord(inDirNodeReference:Int, inRecordType:Ptr, inRecordName:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsCreateRecordAndOpen(inDirNodeReference:Int, inRecordType:Ptr, inRecordName:Ptr, outRecordReference:Ptr):TDirStatus;
+	@:hxmc.len(outRecordReference, 1)
+	public static function dsCreateRecordAndOpen(inDirNodeReference:Int, inRecordType:Ptr, inRecordName:Ptr, outRecordReference:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsDataBufferDeAllocate(inDirReference:Int, inDataBufferPtr:Ptr):TDirStatus;
 	@:deprecated
 	public static function dsDataListAllocate(inDirReference:Int):TDataList;
 	@:deprecated
-	public static function dsDataListCopyList(inDirReference:Int, inDataListSource:Ptr):TDataList;
+	@:hxmc.len(inDataListSource, 1)
+	public static function dsDataListCopyList(inDirReference:Int, inDataListSource:ReadOnlySpan<TDataList>):TDataList;
 	@:deprecated
 	public static function dsDataListDeAllocate(inDirReference:Int, inDataList:Ptr, inDeAllocateNodesFlag:Int):TDirStatus;
 	@:deprecated
@@ -59,7 +64,8 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsDataListGetNode(inDataListPtr:Ptr, inNodeIndex:Int, outDataNode:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsDataListGetNodeAlloc(inDirReference:Int, inDataListPtr:Ptr, inNodeIndex:Int, outDataNode:Ptr):TDirStatus;
+	@:hxmc.len(inDataListPtr, 1)
+	public static function dsDataListGetNodeAlloc(inDirReference:Int, inDataListPtr:ReadOnlySpan<TDataList>, inNodeIndex:Int, outDataNode:Ptr):TDirStatus;
 	@:deprecated
 	public static function dsDataListGetNodeCount(inDataList:Ptr):Int;
 	@:deprecated
@@ -91,42 +97,66 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsDeleteRecord(inRecordReference:Int):TDirStatus;
 	@:deprecated
-	public static function dsDoAttributeValueSearch(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeType:Ptr, inPatternMatchType:TDirPatternMatch, inPattern2Match:Ptr, inOutMatchRecordCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutMatchRecordCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoAttributeValueSearch(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeType:Ptr, inPatternMatchType:TDirPatternMatch, inPattern2Match:Ptr, inOutMatchRecordCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsDoAttributeValueSearchWithData(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeMatchType:Ptr, inPatternMatchType:TDirPatternMatch, inPatternToMatch:Ptr, inAttributeTypeRequestList:Ptr, inAttributeInfoOnly:Int, inOutMatchRecordCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutMatchRecordCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoAttributeValueSearchWithData(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeMatchType:Ptr, inPatternMatchType:TDirPatternMatch, inPatternToMatch:Ptr, inAttributeTypeRequestList:Ptr, inAttributeInfoOnly:Int, inOutMatchRecordCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsDoDirNodeAuth(inDirNodeReference:Int, inDirNodeAuthName:Ptr, inDirNodeAuthOnlyFlag:Int, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoDirNodeAuth(inDirNodeReference:Int, inDirNodeAuthName:Ptr, inDirNodeAuthOnlyFlag:Int, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsDoDirNodeAuthOnRecordType(inDirNodeReference:Int, inDirNodeAuthName:Ptr, inDirNodeAuthOnlyFlag:Int, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, inOutContinueData:Ptr, inRecordType:Ptr):TDirStatus;
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoDirNodeAuthOnRecordType(inDirNodeReference:Int, inDirNodeAuthName:Ptr, inDirNodeAuthOnlyFlag:Int, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, inOutContinueData:Span<Int>, inRecordType:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsDoMultipleAttributeValueSearch(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeType:Ptr, inPatternMatchType:TDirPatternMatch, inPatterns2Match:Ptr, inOutMatchRecordCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutMatchRecordCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoMultipleAttributeValueSearch(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeType:Ptr, inPatternMatchType:TDirPatternMatch, inPatterns2Match:Ptr, inOutMatchRecordCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsDoMultipleAttributeValueSearchWithData(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeMatchType:Ptr, inPatternMatchType:TDirPatternMatch, inPatternsToMatch:Ptr, inAttributeTypeRequestList:Ptr, inAttributeInfoOnly:Int, inOutMatchRecordCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutMatchRecordCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsDoMultipleAttributeValueSearchWithData(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordTypeList:Ptr, inAttributeMatchType:Ptr, inPatternMatchType:TDirPatternMatch, inPatternsToMatch:Ptr, inAttributeTypeRequestList:Ptr, inAttributeInfoOnly:Int, inOutMatchRecordCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsDoPlugInCustomCall(inDirNodeReference:Int, inCustomRequestCode:Int, inCustomRequestData:Ptr, outCustomRequestResponse:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsFindDirNodes(inDirReference:Int, inOutDataBufferPtr:Ptr, inNodeNamePattern:Ptr, inPatternMatchType:TDirPatternMatch, outDirNodeCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(outDirNodeCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsFindDirNodes(inDirReference:Int, inOutDataBufferPtr:Ptr, inNodeNamePattern:Ptr, inPatternMatchType:TDirPatternMatch, outDirNodeCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsFlushRecord(inRecordReference:Int):TDirStatus;
 	@:deprecated
-	public static function dsGetAttributeEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeListRef:Int, inAttributeInfoIndex:Int, outAttributeValueListRef:Ptr, outAttributeInfoPtr:Ptr):TDirStatus;
+	@:hxmc.len(outAttributeValueListRef, 1)
+	public static function dsGetAttributeEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeListRef:Int, inAttributeInfoIndex:Int, outAttributeValueListRef:Span<Int>, outAttributeInfoPtr:Ptr):TDirStatus;
 	@:deprecated
 	public static function dsGetAttributeValue(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeValueIndex:Int, inAttributeValueListRef:Int, outAttributeValue:Ptr):TDirStatus;
 	public static function dsGetDataLength(inDataList:Ptr):Int;
 	@:deprecated
-	public static function dsGetDirNodeCount(inDirReference:Int, outDirectoryNodeCount:Ptr):TDirStatus;
+	@:hxmc.len(outDirectoryNodeCount, 1)
+	public static function dsGetDirNodeCount(inDirReference:Int, outDirectoryNodeCount:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsGetDirNodeCountWithInfo(inDirReference:Int, outDirectoryNodeCount:Ptr, outDirectoryNodeChangeToken:Ptr):TDirStatus;
+	@:hxmc.len(outDirectoryNodeCount, 1)
+	@:hxmc.len(outDirectoryNodeChangeToken, 1)
+	public static function dsGetDirNodeCountWithInfo(inDirReference:Int, outDirectoryNodeCount:Span<Int>, outDirectoryNodeChangeToken:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsGetDirNodeInfo(inDirNodeReference:Int, inDirNodeInfoTypeList:Ptr, inOutDataBuffer:Ptr, inAttributeInfoOnly:Int, outAttributeInfoCount:Ptr, outAttributeListRef:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(outAttributeInfoCount, 1)
+	@:hxmc.len(outAttributeListRef, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsGetDirNodeInfo(inDirNodeReference:Int, inDirNodeInfoTypeList:Ptr, inOutDataBuffer:Ptr, inAttributeInfoOnly:Int, outAttributeInfoCount:Span<Int>, outAttributeListRef:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsGetDirNodeList(inDirReference:Int, inOutDataBufferPtr:Ptr, outDirNodeCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(outDirNodeCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsGetDirNodeList(inDirReference:Int, inOutDataBufferPtr:Ptr, outDirNodeCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsGetDirNodeName(inDirReference:Int, inOutDataBuffer:Ptr, inDirNodeIndex:Int, inOutDataList:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsGetNextAttributeEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeListRef:Int, inAttributeInfoIndex:Int, inOutAttributeOffset:Ptr, outAttributeValueListRef:Ptr, outAttributeInfoPtr:Ptr):TDirStatus;
+	@:hxmc.len(inOutAttributeOffset, 1)
+	@:hxmc.len(outAttributeValueListRef, 1)
+	public static function dsGetNextAttributeEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeListRef:Int, inAttributeInfoIndex:Int, inOutAttributeOffset:Span<Int>, outAttributeValueListRef:Span<Int>, outAttributeInfoPtr:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsGetNextAttributeValue(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeValueIndex:Int, inOutAttributeValueOffset:Ptr, inAttributeValueListRef:Int, outAttributeValue:Ptr):TDirStatus;
+	@:hxmc.len(inOutAttributeValueOffset, 1)
+	public static function dsGetNextAttributeValue(inDirNodeReference:Int, inOutDataBuffer:Ptr, inAttributeValueIndex:Int, inOutAttributeValueOffset:Span<Int>, inAttributeValueListRef:Int, outAttributeValue:Ptr):TDirStatus;
 	@:deprecated
 	public static function dsGetPathFromList(inDirReference:Int, inDataList:Ptr, inDelimiter:CString):Ptr;
 	@:deprecated
@@ -138,9 +168,12 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsGetRecordAttributeValueByValue(inRecordReference:Int, inAttributeType:Ptr, inAttributeValue:Ptr, outEntryPtr:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsGetRecordEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordEntryIndex:Int, outAttributeListRef:Ptr, outRecordEntryPtr:Ptr):TDirStatus;
+	@:hxmc.len(outAttributeListRef, 1)
+	public static function dsGetRecordEntry(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordEntryIndex:Int, outAttributeListRef:Span<Int>, outRecordEntryPtr:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsGetRecordList(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordNameList:Ptr, inPatternMatchType:TDirPatternMatch, inRecordTypeList:Ptr, inAttributeTypeList:Ptr, inAttributeInfoOnly:Int, inOutRecordEntryCount:Ptr, inOutContinueData:Ptr):TDirStatus;
+	@:hxmc.len(inOutRecordEntryCount, 1)
+	@:hxmc.len(inOutContinueData, 1)
+	public static function dsGetRecordList(inDirNodeReference:Int, inOutDataBuffer:Ptr, inRecordNameList:Ptr, inPatternMatchType:TDirPatternMatch, inRecordTypeList:Ptr, inAttributeTypeList:Ptr, inAttributeInfoOnly:Int, inOutRecordEntryCount:Span<Int>, inOutContinueData:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsGetRecordNameFromEntry(inRecEntryPtr:Ptr, outRecName:Ptr):TDirStatus;
 	@:deprecated
@@ -148,15 +181,22 @@ import hxmc.unsafe.Ptr;
 	@:deprecated
 	public static function dsGetRecordTypeFromEntry(inRecEntryPtr:Ptr, outRecType:Ptr):TDirStatus;
 	@:deprecated
-	public static function dsOpenDirNode(inDirReference:Int, inDirNodeName:Ptr, outDirNodeReference:Ptr):TDirStatus;
+	@:hxmc.len(outDirNodeReference, 1)
+	public static function dsOpenDirNode(inDirReference:Int, inDirNodeName:Ptr, outDirNodeReference:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsOpenDirService(outDirReference:Ptr):TDirStatus;
+	@:hxmc.len(outDirReference, 1)
+	public static function dsOpenDirService(outDirReference:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsOpenDirServiceLocal(outDirRef:Ptr, inFilePath:CString):TDirStatus;
+	@:hxmc.safe
+	@:hxmc.len(outDirRef, 1)
+	public static function dsOpenDirServiceLocal(outDirRef:Span<Int>, inFilePath:String):TDirStatus;
 	@:deprecated
-	public static function dsOpenDirServiceProxy(outDirRef:Ptr, inHostOrIPAddress:CString, inIPPort:Int, inAuthMethod:Ptr, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, ioContinueData:Ptr):TDirStatus;
+	@:hxmc.len(outDirRef, 1)
+	@:hxmc.len(ioContinueData, 1)
+	public static function dsOpenDirServiceProxy(outDirRef:Span<Int>, inHostOrIPAddress:CString, inIPPort:Int, inAuthMethod:Ptr, inAuthStepData:Ptr, outAuthStepDataResponse:Ptr, ioContinueData:Span<Int>):TDirStatus;
 	@:deprecated
-	public static function dsOpenRecord(inDirNodeReference:Int, inRecordType:Ptr, inRecordName:Ptr, outRecordReference:Ptr):TDirStatus;
+	@:hxmc.len(outRecordReference, 1)
+	public static function dsOpenRecord(inDirNodeReference:Int, inRecordType:Ptr, inRecordName:Ptr, outRecordReference:Span<Int>):TDirStatus;
 	@:deprecated
 	public static function dsParseAuthAuthority(inAuthAuthority:CString, outVersion:Ptr, outAuthTag:Ptr, outAuthData:Ptr):TDirStatus;
 	@:deprecated

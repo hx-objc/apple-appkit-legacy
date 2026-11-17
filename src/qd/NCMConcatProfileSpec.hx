@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var renderingIntent : Int;
 	public var transformTag : Int;
 	public var profile : Ptr;
+	@:hxmc.unsafe
 	public inline function new(renderingIntent:Int, transformTag:Int, profile:Ptr) {
 		this.renderingIntent = renderingIntent;
 		this.transformTag = transformTag;

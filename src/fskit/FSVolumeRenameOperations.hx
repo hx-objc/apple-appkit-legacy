@@ -4,13 +4,17 @@ package fskit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeRenameOperations") @:deprecated extern interface FSVolumeRenameOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeRenameOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeRenameOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	var volumeRenameInhibited(get, set) : Bool;
 	@:selector("isVolumeRenameInhibited")
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function get_volumeRenameInhibited():Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function set_volumeRenameInhibited(v:Bool):Bool;
+	@:hxmc.available(macos >= 15.4)
 	function setVolumeName(name:FSFileName, replyHandler:(Null<FSFileName>, Null<NSError>) -> Void):Void;
 }

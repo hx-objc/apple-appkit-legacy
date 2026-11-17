@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class RFile {
 	public var basic : RBasic;
 	public var fptr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(basic:RBasic, fptr:Ptr) {
 		this.basic = basic;
 		this.fptr = fptr;

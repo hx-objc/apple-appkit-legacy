@@ -5,13 +5,17 @@ import foundation.NSError;
 import hxmc.I64;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumePreallocateOperations") @:deprecated extern interface FSVolumePreallocateOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumePreallocateOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumePreallocateOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	var preallocateInhibited(get, set) : Bool;
 	@:selector("isPreallocateInhibited")
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function get_preallocateInhibited():Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function set_preallocateInhibited(v:Bool):Bool;
+	@:hxmc.available(macos >= 15.4)
 	function preallocateSpaceForItem(item:FSItem, atOffset:I64, length:I64, flags:FSPreallocateFlags, replyHandler:(I64, Null<NSError>) -> Void):Void;
 }

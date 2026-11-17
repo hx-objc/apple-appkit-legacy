@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class CMBufferLocation {
 	public var buffer : Ptr;
 	public var size : Int;
+	@:hxmc.unsafe
 	public inline function new(buffer:Ptr, size:Int) {
 		this.buffer = buffer;
 		this.size = size;

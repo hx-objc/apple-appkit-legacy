@@ -4,13 +4,17 @@ package fskit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeAccessCheckOperations") @:deprecated extern interface FSVolumeAccessCheckOperations extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeAccessCheckOperations") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeAccessCheckOperations extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	var accessCheckInhibited(get, set) : Bool;
 	@:selector("isAccessCheckInhibited")
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function get_accessCheckInhibited():Bool;
+	@:hxmc.available(macos >= 15.4)
 	@:optional
 	function set_accessCheckInhibited(v:Bool):Bool;
+	@:hxmc.available(macos >= 15.4)
 	function checkAccessToItem(theItem:FSItem, requestedAccess:FSAccessMask, replyHandler:(Bool, Null<NSError>) -> Void):Void;
 }

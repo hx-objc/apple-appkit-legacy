@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var result : Ptr;
 	public var freeProc : Ptr;
 	public var errorLine : Int;
+	@:hxmc.unsafe
 	public inline function new(result:Ptr, freeProc:Ptr, errorLine:Int) {
 		this.result = result;
 		this.freeProc = freeProc;

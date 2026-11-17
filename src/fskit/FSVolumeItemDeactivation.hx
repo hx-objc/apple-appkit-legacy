@@ -4,8 +4,11 @@ package fskit;
 import foundation.NSError;
 import objc.NSObjectProtocol;
 
-@:hxmc.objc("FSVolumeItemDeactivation") @:deprecated extern interface FSVolumeItemDeactivation extends NSObjectProtocol {
+@:hxmc.objc("FSVolumeItemDeactivation") @:deprecated @:hxmc.available(macos >= 15.4) extern interface FSVolumeItemDeactivation extends NSObjectProtocol {
+	@:hxmc.available(macos >= 15.4)
 	var itemDeactivationPolicy(get, never) : FSItemDeactivationOptions;
+	@:hxmc.available(macos >= 15.4)
 	function get_itemDeactivationPolicy():FSItemDeactivationOptions;
+	@:hxmc.available(macos >= 15.4)
 	function deactivateItem(item:FSItem, replyHandler:Null<NSError> -> Void):Void;
 }

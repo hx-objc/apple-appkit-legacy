@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class TDataList {
 	public var fDataNodeCount : Int;
 	public var fDataListHead : Ptr;
+	@:hxmc.unsafe
 	public inline function new(fDataNodeCount:Int, fDataListHead:Ptr) {
 		this.fDataNodeCount = fDataNodeCount;
 		this.fDataListHead = fDataListHead;

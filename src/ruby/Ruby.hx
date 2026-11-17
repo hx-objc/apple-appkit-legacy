@@ -4,13 +4,16 @@ package ruby;
 import clib.Timespec;
 import clib.Timeval;
 import hxmc.I64;
+import hxmc.ReadOnlySpan;
+import hxmc.Span;
 import hxmc.unsafe.CString;
 import hxmc.unsafe.Int16;
 import hxmc.unsafe.Ptr;
 import hxmc.unsafe.UInt16;
 
 @:hxmc.c @:hxmc.framework("Ruby") extern class Ruby {
-	public static function eaccess(p0:CString, p1:Int):Int;
+	@:hxmc.safe
+	public static function eaccess(p0:String, p1:Int):Int;
 	public static function explicit_bzero(b:Ptr, len:I64):Void;
 	public static function finite(p0:Float):Int;
 	public static function rb_Array(p0:I64):I64;
@@ -20,17 +23,20 @@ import hxmc.unsafe.UInt16;
 	public static function rb_Integer(p0:I64):I64;
 	public static function rb_Rational(p0:I64, p1:I64):I64;
 	public static function rb_String(p0:I64):I64;
-	public static function rb_absint_numwords(val:I64, word_numbits:I64, nlz_bits_ret:Ptr):I64;
+	@:hxmc.len(nlz_bits_ret, 1)
+	public static function rb_absint_numwords(val:I64, word_numbits:I64, nlz_bits_ret:Span<I64>):I64;
 	public static function rb_absint_singlebit_p(val:I64):Int;
-	public static function rb_absint_size(val:I64, nlz_bits_ret:Ptr):I64;
-	public static function rb_add_event_hook(func:Ptr, events:Int, data:I64):Void;
+	@:hxmc.len(nlz_bits_ret, 1)
+	public static function rb_absint_size(val:I64, nlz_bits_ret:Span<Int>):I64;
+	public static function rb_add_event_hook(func:(Int, I64, I64, I64, I64) -> Void, events:Int, data:I64):Void;
 	public static function rb_alias(p0:I64, p1:I64, p2:I64):Void;
 	public static function rb_alias_variable(p0:I64, p1:I64):Void;
 	public static function rb_alloc_tmp_buffer(store:Ptr, len:I64):Ptr;
 	public static function rb_alloc_tmp_buffer_with_count(store:Ptr, len:I64, count:I64):Ptr;
 	public static function rb_any_to_s(p0:I64):I64;
 	public static function rb_apply(p0:I64, p1:I64, p2:I64):I64;
-	public static function rb_arithmetic_sequence_extract(p0:I64, p1:Ptr):Int;
+	@:hxmc.len(p1, 1)
+	public static function rb_arithmetic_sequence_extract(p0:I64, p1:Span<Rb_arithmetic_sequence_components_t>):Int;
 	public static function rb_ary_aref(p0:Int, p1:Ptr, p2:I64):I64;
 	public static function rb_ary_assoc(p0:I64, p1:I64):I64;
 	public static function rb_ary_cat(p0:I64, p1:Ptr, p2:I64):I64;
@@ -73,7 +79,8 @@ import hxmc.unsafe.UInt16;
 	public static function rb_attr(p0:I64, p1:I64, p2:Int, p3:Int, p4:Int):Void;
 	public static function rb_attr_get(p0:I64, p1:I64):I64;
 	@:deprecated
-	public static function rb_autoload(p0:I64, p1:I64, p2:CString):Void;
+	@:hxmc.safe
+	public static function rb_autoload(p0:I64, p1:I64, p2:String):Void;
 	public static function rb_autoload_load(p0:I64, p1:I64):I64;
 	public static function rb_autoload_p(p0:I64, p1:I64):I64;
 	public static function rb_backref_get():I64;
@@ -111,32 +118,39 @@ import hxmc.unsafe.UInt16;
 	public static function rb_big_xor(p0:I64, p1:I64):I64;
 	public static function rb_bigzero_p(x:I64):Int;
 	public static function rb_binding_new():I64;
-	public static function rb_block_call(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:Ptr, p5:I64):I64;
+	public static function rb_block_call(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:() -> I64, p5:I64):I64;
 	public static function rb_block_given_p():Int;
 	public static function rb_block_lambda():I64;
 	public static function rb_block_proc():I64;
-	public static function rb_bug_errno(p0:CString, p1:Int):Void;
+	@:hxmc.safe
+	public static function rb_bug_errno(p0:String, p1:Int):Void;
 	public static function rb_call_super(p0:Int, p1:Ptr):I64;
-	public static function rb_catch(p0:CString, p1:Ptr, p2:I64):I64;
-	public static function rb_catch_obj(p0:I64, p1:Ptr, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_catch(p0:String, p1:() -> I64, p2:I64):I64;
+	public static function rb_catch_obj(p0:I64, p1:() -> I64, p2:I64):I64;
 	public static function rb_check_array_type(p0:I64):I64;
-	public static function rb_check_convert_type(p0:I64, p1:Int, p2:CString, p3:CString):I64;
+	@:hxmc.safe
+	public static function rb_check_convert_type(p0:I64, p1:Int, p2:String, p3:String):I64;
 	public static function rb_check_copyable(obj:I64, orig:I64):Void;
 	public static function rb_check_frozen(p0:I64):Void;
 	public static function rb_check_funcall(p0:I64, p1:I64, p2:Int, p3:Ptr):I64;
 	public static function rb_check_hash_type(p0:I64):I64;
-	public static function rb_check_id(p0:Ptr):I64;
+	@:hxmc.len(p0, 1)
+	public static function rb_check_id(p0:Span<I64>):I64;
 	public static function rb_check_inheritable(p0:I64):Void;
 	public static function rb_check_safe_obj(p0:I64):Void;
 	public static function rb_check_string_type(p0:I64):I64;
-	public static function rb_check_symbol(namep:Ptr):I64;
+	@:hxmc.len(namep, 1)
+	public static function rb_check_symbol(namep:Span<I64>):I64;
 	public static function rb_check_to_float(p0:I64):I64;
 	public static function rb_check_to_int(p0:I64):I64;
-	public static function rb_check_to_integer(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_check_to_integer(p0:I64, p1:String):I64;
 	public static function rb_check_trusted(p0:I64):Void;
 	public static function rb_check_type(p0:I64, p1:Int):Void;
 	public static function rb_check_typeddata(p0:I64, p1:Ptr):Ptr;
-	public static function rb_class2name(p0:I64):CString;
+	@:hxmc.safe
+	public static function rb_class2name(p0:I64):String;
 	public static function rb_class_get_superclass(p0:I64):I64;
 	public static function rb_class_inherited_p(p0:I64, p1:I64):I64;
 	public static function rb_class_instance_methods(p0:Int, p1:Ptr, p2:I64):I64;
@@ -157,8 +171,10 @@ import hxmc.unsafe.UInt16;
 	public static function rb_cloexec_dup(oldfd:Int):Int;
 	public static function rb_cloexec_dup2(oldfd:Int, newfd:Int):Int;
 	public static function rb_cloexec_fcntl_dupfd(fd:Int, minfd:Int):Int;
-	public static function rb_cloexec_open(pathname:CString, flags:Int, mode:UInt16):Int;
-	public static function rb_cloexec_pipe(fildes:Ptr):Int;
+	@:hxmc.safe
+	public static function rb_cloexec_open(pathname:String, flags:Int, mode:UInt16):Int;
+	@:hxmc.len(fildes, 2)
+	public static function rb_cloexec_pipe(fildes:Span<Int>):Int;
 	public static function rb_close_before_exec(lowfd:Int, maxhint:Int, noclose_fds:I64):Void;
 	public static function rb_cmperr(p0:I64, p1:I64):Void;
 	public static function rb_cmpint(p0:I64, p1:I64, p2:I64):Int;
@@ -193,50 +209,76 @@ import hxmc.unsafe.UInt16;
 	public static function rb_const_list(p0:Ptr):I64;
 	public static function rb_const_remove(p0:I64, p1:I64):I64;
 	public static function rb_const_set(p0:I64, p1:I64, p2:I64):Void;
-	public static function rb_convert_type(p0:I64, p1:Int, p2:CString, p3:CString):I64;
+	@:hxmc.safe
+	public static function rb_convert_type(p0:I64, p1:Int, p2:String, p3:String):I64;
 	public static function rb_copy_generic_ivar(p0:I64, p1:I64):Void;
-	public static function rb_cstr2inum(p0:CString, p1:Int):I64;
-	public static function rb_cstr_to_dbl(p0:CString, p1:Int):Float;
-	public static function rb_cstr_to_inum(p0:CString, p1:Int, p2:Int):I64;
+	@:hxmc.safe
+	public static function rb_cstr2inum(p0:String, p1:Int):I64;
+	@:hxmc.safe
+	public static function rb_cstr_to_dbl(p0:String, p1:Int):Float;
+	@:hxmc.safe
+	public static function rb_cstr_to_inum(p0:String, p1:Int, p2:Int):I64;
 	public static function rb_current_receiver():I64;
-	public static function rb_cv_get(p0:I64, p1:CString):I64;
-	public static function rb_cv_set(p0:I64, p1:CString, p2:I64):Void;
+	@:hxmc.safe
+	public static function rb_cv_get(p0:I64, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_cv_set(p0:I64, p1:String, p2:I64):Void;
 	public static function rb_cvar_defined(p0:I64, p1:I64):I64;
 	public static function rb_cvar_get(p0:I64, p1:I64):I64;
 	public static function rb_cvar_set(p0:I64, p1:I64, p2:I64):Void;
-	public static function rb_data_object_wrap(p0:I64, p1:Ptr, p2:Ptr, p3:Ptr):I64;
-	public static function rb_data_object_zalloc(p0:I64, p1:I64, p2:Ptr, p3:Ptr):I64;
+	public static function rb_data_object_wrap(p0:I64, p1:Ptr, p2:Ptr -> Void, p3:Ptr -> Void):I64;
+	public static function rb_data_object_zalloc(p0:I64, p1:I64, p2:Ptr -> Void, p3:Ptr -> Void):I64;
 	public static function rb_data_typed_object_wrap(klass:I64, datap:Ptr, p2:Ptr):I64;
 	public static function rb_data_typed_object_zalloc(klass:I64, size:I64, type:Ptr):I64;
 	public static function rb_dbl2big(p0:Float):I64;
 	public static function rb_dbl_cmp(p0:Float, p1:Float):I64;
 	public static function rb_dbl_complex_new(real:Float, imag:Float):I64;
-	public static function rb_define_alias(p0:I64, p1:CString, p2:CString):Void;
-	public static function rb_define_alloc_func(p0:I64, p1:Ptr):Void;
-	public static function rb_define_attr(p0:I64, p1:CString, p2:Int, p3:Int):Void;
-	public static function rb_define_class(p0:CString, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_define_alias(p0:I64, p1:String, p2:String):Void;
+	public static function rb_define_alloc_func(p0:I64, p1:I64 -> I64):Void;
+	@:hxmc.safe
+	public static function rb_define_attr(p0:I64, p1:String, p2:Int, p3:Int):Void;
+	@:hxmc.safe
+	public static function rb_define_class(p0:String, p1:I64):I64;
 	public static function rb_define_class_id(p0:I64, p1:I64):I64;
 	public static function rb_define_class_id_under(p0:I64, p1:I64, p2:I64):I64;
-	public static function rb_define_class_under(p0:I64, p1:CString, p2:I64):I64;
-	public static function rb_define_class_variable(p0:I64, p1:CString, p2:I64):Void;
-	public static function rb_define_const(p0:I64, p1:CString, p2:I64):Void;
+	@:hxmc.safe
+	public static function rb_define_class_under(p0:I64, p1:String, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_define_class_variable(p0:I64, p1:String, p2:I64):Void;
+	@:hxmc.safe
+	public static function rb_define_const(p0:I64, p1:String, p2:I64):Void;
 	public static function rb_define_finalizer(p0:I64, p1:I64):I64;
-	public static function rb_define_global_const(p0:CString, p1:I64):Void;
-	public static function rb_define_global_function(p0:CString, p1:Ptr, p2:Int):Void;
-	public static function rb_define_hooked_variable(p0:CString, p1:Ptr, p2:Ptr, p3:Ptr):Void;
-	public static function rb_define_method(p0:I64, p1:CString, p2:Ptr, p3:Int):Void;
-	public static function rb_define_method_id(p0:I64, p1:I64, p2:Ptr, p3:Int):Void;
-	public static function rb_define_module(p0:CString):I64;
-	public static function rb_define_module_function(p0:I64, p1:CString, p2:Ptr, p3:Int):Void;
+	@:hxmc.safe
+	public static function rb_define_global_const(p0:String, p1:I64):Void;
+	@:hxmc.safe
+	public static function rb_define_global_function(p0:String, p1:() -> I64, p2:Int):Void;
+	@:hxmc.safe
+	@:hxmc.len(p1, 1)
+	public static function rb_define_hooked_variable(p0:String, p1:Span<I64>, p2:() -> I64, p3:() -> Void):Void;
+	@:hxmc.safe
+	public static function rb_define_method(p0:I64, p1:String, p2:() -> I64, p3:Int):Void;
+	public static function rb_define_method_id(p0:I64, p1:I64, p2:() -> I64, p3:Int):Void;
+	@:hxmc.safe
+	public static function rb_define_module(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_define_module_function(p0:I64, p1:String, p2:() -> I64, p3:Int):Void;
 	public static function rb_define_module_id(p0:I64):I64;
 	public static function rb_define_module_id_under(p0:I64, p1:I64):I64;
-	public static function rb_define_module_under(p0:I64, p1:CString):I64;
-	public static function rb_define_private_method(p0:I64, p1:CString, p2:Ptr, p3:Int):Void;
-	public static function rb_define_protected_method(p0:I64, p1:CString, p2:Ptr, p3:Int):Void;
+	@:hxmc.safe
+	public static function rb_define_module_under(p0:I64, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_define_private_method(p0:I64, p1:String, p2:() -> I64, p3:Int):Void;
+	@:hxmc.safe
+	public static function rb_define_protected_method(p0:I64, p1:String, p2:() -> I64, p3:Int):Void;
 	public static function rb_define_readonly_variable(p0:CString, p1:Ptr):Void;
-	public static function rb_define_singleton_method(p0:I64, p1:CString, p2:Ptr, p3:Int):Void;
-	public static function rb_define_variable(p0:CString, p1:Ptr):Void;
-	public static function rb_define_virtual_variable(p0:CString, p1:Ptr, p2:Ptr):Void;
+	@:hxmc.safe
+	public static function rb_define_singleton_method(p0:I64, p1:String, p2:() -> I64, p3:Int):Void;
+	@:hxmc.safe
+	@:hxmc.len(p1, 1)
+	public static function rb_define_variable(p0:String, p1:Span<I64>):Void;
+	@:hxmc.safe
+	public static function rb_define_virtual_variable(p0:String, p1:() -> I64, p2:() -> Void):Void;
 	public static function rb_detach_process(pid:Int):I64;
 	public static function rb_dir_getwd():I64;
 	@:deprecated
@@ -245,7 +287,7 @@ import hxmc.unsafe.UInt16;
 	public static function rb_each(p0:I64):I64;
 	@:deprecated
 	public static function rb_enable_super():Void;
-	public static function rb_ensure(p0:Ptr, p1:I64, p2:Ptr, p3:I64):I64;
+	public static function rb_ensure(p0:() -> I64, p1:I64, p2:() -> I64, p3:I64):I64;
 	public static function rb_enum_values_pack(p0:Int, p1:Ptr):I64;
 	public static function rb_enumeratorize(p0:I64, p1:I64, p2:Int, p3:Ptr):I64;
 	public static function rb_enumeratorize_with_size(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:Ptr):I64;
@@ -255,28 +297,39 @@ import hxmc.unsafe.UInt16;
 	public static function rb_equal(p0:I64, p1:I64):I64;
 	public static function rb_errinfo():I64;
 	public static function rb_error_arity(p0:Int, p1:Int, p2:Int):Void;
-	public static function rb_error_frozen(p0:CString):Void;
+	@:hxmc.safe
+	public static function rb_error_frozen(p0:String):Void;
 	public static function rb_error_frozen_object(p0:I64):Void;
 	public static function rb_error_untrusted(p0:I64):Void;
 	public static function rb_eval_cmd(p0:I64, p1:I64, p2:Int):I64;
-	public static function rb_eval_string(p0:CString):I64;
-	public static function rb_eval_string_protect(p0:CString, p1:Ptr):I64;
-	public static function rb_eval_string_wrap(p0:CString, p1:Ptr):I64;
+	@:hxmc.safe
+	public static function rb_eval_string(p0:String):I64;
+	@:hxmc.safe
+	@:hxmc.len(p1, 1)
+	public static function rb_eval_string_protect(p0:String, p1:Span<Int>):I64;
+	@:hxmc.safe
+	@:hxmc.len(p1, 1)
+	public static function rb_eval_string_wrap(p0:String, p1:Span<Int>):I64;
 	public static function rb_exc_fatal(p0:I64):Void;
-	public static function rb_exc_new(p0:I64, p1:CString, p2:I64):I64;
-	public static function rb_exc_new_cstr(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_exc_new(p0:I64, p1:String, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_exc_new_cstr(p0:I64, p1:String):I64;
 	public static function rb_exc_new_str(p0:I64, p1:I64):I64;
 	public static function rb_exc_raise(p0:I64):Void;
 	public static function rb_exec_end_proc():Void;
-	public static function rb_exec_recursive(p0:Ptr, p1:I64, p2:I64):I64;
-	public static function rb_exec_recursive_outer(p0:Ptr, p1:I64, p2:I64):I64;
-	public static function rb_exec_recursive_paired(p0:Ptr, p1:I64, p2:I64, p3:I64):I64;
-	public static function rb_exec_recursive_paired_outer(p0:Ptr, p1:I64, p2:I64, p3:I64):I64;
+	public static function rb_exec_recursive(p0:(I64, I64, Int) -> I64, p1:I64, p2:I64):I64;
+	public static function rb_exec_recursive_outer(p0:(I64, I64, Int) -> I64, p1:I64, p2:I64):I64;
+	public static function rb_exec_recursive_paired(p0:(I64, I64, Int) -> I64, p1:I64, p2:I64, p3:I64):I64;
+	public static function rb_exec_recursive_paired_outer(p0:(I64, I64, Int) -> I64, p1:I64, p2:I64, p3:I64):I64;
 	public static function rb_exit(p0:Int):Void;
 	public static function rb_extend_object(p0:I64, p1:I64):Void;
-	public static function rb_external_str_new(p0:CString, p1:I64):I64;
-	public static function rb_external_str_new_cstr(p0:CString):I64;
-	public static function rb_extract_keywords(orighash:Ptr):I64;
+	@:hxmc.safe
+	public static function rb_external_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_external_str_new_cstr(p0:String):I64;
+	@:hxmc.len(orighash, 1)
+	public static function rb_extract_keywords(orighash:Span<I64>):I64;
 	public static function rb_f_abort(p0:Int, p1:Ptr):I64;
 	public static function rb_f_exec(p0:Int, p1:Ptr):I64;
 	public static function rb_f_exit(p0:Int, p1:Ptr):I64;
@@ -287,35 +340,54 @@ import hxmc.unsafe.UInt16;
 	public static function rb_f_sprintf(p0:Int, p1:Ptr):I64;
 	public static function rb_f_trace_var(p0:Int, p1:Ptr):I64;
 	public static function rb_f_untrace_var(p0:Int, p1:Ptr):I64;
-	public static function rb_fd_clr(p0:Int, p1:Ptr):Void;
-	public static function rb_fd_copy(p0:Ptr, p1:Ptr, p2:Int):Void;
-	public static function rb_fd_dup(dst:Ptr, src:Ptr):Void;
+	@:hxmc.len(p1, 1)
+	public static function rb_fd_clr(p0:Int, p1:Span<Rb_fdset_t>):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_fd_copy(p0:Span<Rb_fdset_t>, p1:Ptr, p2:Int):Void;
+	@:hxmc.len(dst, 1)
+	@:hxmc.len(src, 1)
+	public static function rb_fd_dup(dst:Span<Rb_fdset_t>, src:ReadOnlySpan<Rb_fdset_t>):Void;
 	public static function rb_fd_fix_cloexec(fd:Int):Void;
-	public static function rb_fd_init(p0:Ptr):Void;
-	public static function rb_fd_isset(p0:Int, p1:Ptr):Int;
-	public static function rb_fd_select(p0:Int, p1:Ptr, p2:Ptr, p3:Ptr, p4:Ptr):Int;
-	public static function rb_fd_set(p0:Int, p1:Ptr):Void;
-	public static function rb_fd_term(p0:Ptr):Void;
-	public static function rb_fd_zero(p0:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_fd_init(p0:Span<Rb_fdset_t>):Void;
+	@:hxmc.len(p1, 1)
+	public static function rb_fd_isset(p0:Int, p1:ReadOnlySpan<Rb_fdset_t>):Int;
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	@:hxmc.len(p3, 1)
+	@:hxmc.len(p4, 1)
+	public static function rb_fd_select(p0:Int, p1:Span<Rb_fdset_t>, p2:Span<Rb_fdset_t>, p3:Span<Rb_fdset_t>, p4:Span<Timeval>):Int;
+	@:hxmc.len(p1, 1)
+	public static function rb_fd_set(p0:Int, p1:Span<Rb_fdset_t>):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_fd_term(p0:Span<Rb_fdset_t>):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_fd_zero(p0:Span<Rb_fdset_t>):Void;
 	public static function rb_feature_provided(p0:CString, p1:Ptr):Int;
 	public static function rb_fiber_alive_p(p0:I64):I64;
 	public static function rb_fiber_current():I64;
-	public static function rb_fiber_new(p0:Ptr, p1:I64):I64;
+	public static function rb_fiber_new(p0:() -> I64, p1:I64):I64;
 	public static function rb_fiber_resume(fib:I64, argc:Int, argv:Ptr):I64;
 	public static function rb_fiber_yield(argc:Int, argv:Ptr):I64;
 	public static function rb_file_absolute_path(p0:I64, p1:I64):I64;
 	public static function rb_file_directory_p(p0:I64, p1:I64):I64;
 	public static function rb_file_dirname(fname:I64):I64;
 	public static function rb_file_expand_path(p0:I64, p1:I64):I64;
-	public static function rb_file_open(p0:CString, p1:CString):I64;
-	public static function rb_file_open_str(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_file_open(p0:String, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_file_open_str(p0:I64, p1:String):I64;
 	public static function rb_file_s_absolute_path(p0:Int, p1:Ptr):I64;
 	public static function rb_file_s_expand_path(p0:Int, p1:Ptr):I64;
-	public static function rb_filesystem_str_new(p0:CString, p1:I64):I64;
-	public static function rb_filesystem_str_new_cstr(p0:CString):I64;
+	@:hxmc.safe
+	public static function rb_filesystem_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_filesystem_str_new_cstr(p0:String):I64;
 	public static function rb_find_file(p0:I64):I64;
-	public static function rb_find_file_ext(p0:Ptr, p1:Ptr):Int;
-	public static function rb_find_file_ext_safe(p0:Ptr, p1:Ptr, p2:Int):Int;
+	@:hxmc.len(p0, 1)
+	public static function rb_find_file_ext(p0:Span<I64>, p1:Ptr):Int;
+	@:hxmc.len(p0, 1)
+	public static function rb_find_file_ext_safe(p0:Span<I64>, p1:Ptr, p2:Int):Int;
 	public static function rb_find_file_safe(p0:I64, p1:Int):I64;
 	public static function rb_fix2int(p0:I64):I64;
 	public static function rb_fix2short(p0:I64):Int16;
@@ -328,12 +400,15 @@ import hxmc.unsafe.UInt16;
 	public static function rb_flt_rationalize(p0:I64):I64;
 	public static function rb_flt_rationalize_with_prec(p0:I64, p1:I64):I64;
 	public static function rb_frame_callee():I64;
-	public static function rb_frame_method_id_and_class(idp:Ptr, klassp:Ptr):Int;
+	@:hxmc.len(idp, 1)
+	@:hxmc.len(klassp, 1)
+	public static function rb_frame_method_id_and_class(idp:Span<I64>, klassp:Span<I64>):Int;
 	@:deprecated
 	public static function rb_frame_pop():Void;
 	public static function rb_frame_this_func():I64;
 	public static function rb_free_generic_ivar(p0:I64):Void;
-	public static function rb_free_tmp_buffer(store:Ptr):Void;
+	@:hxmc.len(store, 1)
+	public static function rb_free_tmp_buffer(store:Span<I64>):Void;
 	public static function rb_freeze_singleton_class(klass:I64):Void;
 	public static function rb_frozen_class_p(p0:I64):Void;
 	public static function rb_funcall_passing_block(p0:I64, p1:I64, p2:Int, p3:Ptr):I64;
@@ -353,11 +428,13 @@ import hxmc.unsafe.UInt16;
 	public static function rb_gc_mark(p0:I64):Void;
 	public static function rb_gc_mark_locations(p0:Ptr, p1:Ptr):Void;
 	public static function rb_gc_mark_maybe(p0:I64):Void;
-	public static function rb_gc_register_address(p0:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_gc_register_address(p0:Span<I64>):Void;
 	public static function rb_gc_register_mark_object(p0:I64):Void;
 	public static function rb_gc_start():I64;
 	public static function rb_gc_stat(p0:I64):I64;
-	public static function rb_gc_unregister_address(p0:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_gc_unregister_address(p0:Span<I64>):Void;
 	public static function rb_gc_writebarrier(a:I64, b:I64):Void;
 	public static function rb_gc_writebarrier_unprotect(obj:I64):Void;
 	@:deprecated
@@ -367,24 +444,32 @@ import hxmc.unsafe.UInt16;
 	public static function rb_genrand_ulong_limited(i:I64):I64;
 	public static function rb_get_alloc_func(p0:I64):Ptr;
 	public static function rb_get_argv():I64;
-	public static function rb_get_kwargs(keyword_hash:I64, table:Ptr, required:Int, optional:Int, p4:Ptr):Int;
+	@:hxmc.len(p4, 1)
+	public static function rb_get_kwargs(keyword_hash:I64, table:Ptr, required:Int, optional:Int, p4:Span<I64>):Int;
 	public static function rb_get_path(p0:I64):I64;
 	public static function rb_get_path_no_checksafe(p0:I64):I64;
-	public static function rb_get_values_at(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:Ptr):I64;
+	public static function rb_get_values_at(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:(I64, I64) -> I64):I64;
 	public static function rb_gets():I64;
-	public static function rb_glob(p0:CString, p1:Ptr, p2:I64):Void;
-	public static function rb_global_variable(p0:Ptr):Void;
-	public static function rb_gv_get(p0:CString):I64;
-	public static function rb_gv_set(p0:CString, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_glob(p0:String, p1:(CString, I64, Ptr) -> Void, p2:I64):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_global_variable(p0:Span<I64>):Void;
+	@:hxmc.safe
+	public static function rb_gv_get(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_gv_set(p0:String, p1:I64):I64;
 	public static function rb_gvar_readonly_setter(val:I64, id:I64, data:Ptr, gvar:Ptr):Void;
 	public static function rb_gvar_undef_getter(id:I64, data:Ptr, gvar:Ptr):I64;
-	public static function rb_gvar_undef_marker(var_:Ptr):Void;
+	@:hxmc.len(var_, 1)
+	public static function rb_gvar_undef_marker(var_:Span<I64>):Void;
 	public static function rb_gvar_undef_setter(val:I64, id:I64, data:Ptr, gvar:Ptr):Void;
 	public static function rb_gvar_val_getter(id:I64, data:Ptr, gvar:Ptr):I64;
-	public static function rb_gvar_val_marker(var_:Ptr):Void;
+	@:hxmc.len(var_, 1)
+	public static function rb_gvar_val_marker(var_:Span<I64>):Void;
 	public static function rb_gvar_val_setter(val:I64, id:I64, data:Ptr, gvar:Ptr):Void;
 	public static function rb_gvar_var_getter(id:I64, data:Ptr, gvar:Ptr):I64;
-	public static function rb_gvar_var_marker(var_:Ptr):Void;
+	@:hxmc.len(var_, 1)
+	public static function rb_gvar_var_marker(var_:Span<I64>):Void;
 	public static function rb_gvar_var_setter(val:I64, id:I64, data:Ptr, gvar:Ptr):Void;
 	public static function rb_hash(p0:I64):I64;
 	public static function rb_hash_aref(p0:I64, p1:I64):I64;
@@ -396,7 +481,7 @@ import hxmc.unsafe.UInt16;
 	public static function rb_hash_dup(p0:I64):I64;
 	public static function rb_hash_end(p0:I64):I64;
 	public static function rb_hash_fetch(p0:I64, p1:I64):I64;
-	public static function rb_hash_foreach(p0:I64, p1:Ptr, p2:I64):Void;
+	public static function rb_hash_foreach(p0:I64, p1:() -> Int, p2:I64):Void;
 	public static function rb_hash_free(p0:I64):Void;
 	public static function rb_hash_freeze(p0:I64):I64;
 	@:deprecated
@@ -414,7 +499,8 @@ import hxmc.unsafe.UInt16;
 	public static function rb_hash_uint(p0:I64, p1:I64):I64;
 	public static function rb_hash_uint32(p0:I64, p1:Int):I64;
 	public static function rb_hash_update_by(hash1:I64, hash2:I64, func:Ptr):I64;
-	public static function rb_id2name(p0:I64):CString;
+	@:hxmc.safe
+	public static function rb_id2name(p0:I64):String;
 	public static function rb_id2str(p0:I64):I64;
 	public static function rb_id2sym(p0:I64):I64;
 	public static function rb_id_attrset(p0:I64):I64;
@@ -425,17 +511,21 @@ import hxmc.unsafe.UInt16;
 	public static function rb_int2inum(p0:I64):I64;
 	public static function rb_integer_pack(val:I64, words:Ptr, numwords:I64, wordsize:I64, nails:I64, flags:Int):Int;
 	public static function rb_integer_unpack(words:Ptr, numwords:I64, wordsize:I64, nails:I64, flags:Int):I64;
-	public static function rb_intern(p0:CString):I64;
-	public static function rb_intern2(p0:CString, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_intern(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_intern2(p0:String, p1:I64):I64;
 	public static function rb_intern_str(str:I64):I64;
 	public static function rb_interrupt():Void;
-	public static function rb_invalid_str(p0:CString, p1:CString):Void;
+	@:hxmc.safe
+	public static function rb_invalid_str(p0:String, p1:String):Void;
 	public static function rb_io_addstr(p0:I64, p1:I64):I64;
 	public static function rb_io_ascii8bit_binmode(p0:I64):I64;
 	public static function rb_io_binmode(p0:I64):I64;
 	public static function rb_io_close(p0:I64):I64;
 	public static function rb_io_eof(p0:I64):I64;
-	public static function rb_io_fdopen(p0:Int, p1:Int, p2:CString):I64;
+	@:hxmc.safe
+	public static function rb_io_fdopen(p0:Int, p1:Int, p2:String):I64;
 	public static function rb_io_flush(p0:I64):I64;
 	public static function rb_io_get_io(p0:I64):I64;
 	public static function rb_io_getbyte(p0:I64):I64;
@@ -446,7 +536,8 @@ import hxmc.unsafe.UInt16;
 	public static function rb_io_ungetbyte(p0:I64, p1:I64):I64;
 	public static function rb_io_ungetc(p0:I64, p1:I64):I64;
 	public static function rb_io_write(p0:I64, p1:I64):I64;
-	public static function rb_is_absolute_path(p0:CString):Int;
+	@:hxmc.safe
+	public static function rb_is_absolute_path(p0:String):Int;
 	public static function rb_is_attrset_id(p0:I64):Int;
 	public static function rb_is_class_id(p0:I64):Int;
 	public static function rb_is_const_id(p0:I64):Int;
@@ -456,12 +547,14 @@ import hxmc.unsafe.UInt16;
 	public static function rb_is_local_id(p0:I64):Int;
 	public static function rb_iter_break():Void;
 	public static function rb_iter_break_value(p0:I64):Void;
-	public static function rb_iterate(p0:Ptr, p1:I64, p2:Ptr, p3:I64):I64;
-	public static function rb_iv_get(p0:I64, p1:CString):I64;
-	public static function rb_iv_set(p0:I64, p1:CString, p2:I64):I64;
+	public static function rb_iterate(p0:I64 -> I64, p1:I64, p2:() -> I64, p3:I64):I64;
+	@:hxmc.safe
+	public static function rb_iv_get(p0:I64, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_iv_set(p0:I64, p1:String, p2:I64):I64;
 	public static function rb_ivar_count(p0:I64):I64;
 	public static function rb_ivar_defined(p0:I64, p1:I64):I64;
-	public static function rb_ivar_foreach(p0:I64, p1:Ptr, p2:I64):Void;
+	public static function rb_ivar_foreach(p0:I64, p1:() -> Int, p2:I64):Void;
 	public static function rb_ivar_get(p0:I64, p1:I64):I64;
 	public static function rb_ivar_set(p0:I64, p1:I64, p2:I64):I64;
 	public static function rb_jump_tag(p0:Int):Void;
@@ -473,19 +566,26 @@ import hxmc.unsafe.UInt16;
 	public static function rb_load(p0:I64, p1:Int):Void;
 	public static function rb_load_file(p0:CString):Ptr;
 	public static function rb_load_file_str(p0:I64):Ptr;
-	public static function rb_load_protect(p0:I64, p1:Int, p2:Ptr):Void;
-	public static function rb_locale_str_new(p0:CString, p1:I64):I64;
-	public static function rb_locale_str_new_cstr(p0:CString):I64;
+	@:hxmc.len(p2, 1)
+	public static function rb_load_protect(p0:I64, p1:Int, p2:Span<Int>):Void;
+	@:hxmc.safe
+	public static function rb_locale_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_locale_str_new_cstr(p0:String):I64;
 	public static function rb_make_backtrace():I64;
 	public static function rb_make_exception(p0:Int, p1:Ptr):I64;
-	public static function rb_mark_hash(p0:Ptr):Void;
-	public static function rb_mark_set(p0:Ptr):Void;
-	public static function rb_mark_tbl(p0:Ptr):Void;
-	public static function rb_marshal_define_compat(newclass:I64, oldclass:I64, dumper:Ptr, loader:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_mark_hash(p0:Span<St_table>):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_mark_set(p0:Span<St_table>):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_mark_tbl(p0:Span<St_table>):Void;
+	public static function rb_marshal_define_compat(newclass:I64, oldclass:I64, dumper:I64 -> I64, loader:(I64, I64) -> I64):Void;
 	public static function rb_marshal_dump(p0:I64, p1:I64):I64;
 	public static function rb_marshal_load(p0:I64):I64;
 	public static function rb_match_busy(p0:I64):Void;
-	public static function rb_mem_clear(p0:Ptr, p1:I64):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_mem_clear(p0:Span<I64>, p1:I64):Void;
 	public static function rb_memcicmp(p0:Ptr, p1:Ptr, p2:I64):Int;
 	public static function rb_memerror():Void;
 	public static function rb_memhash(ptr:Ptr, len:I64):I64;
@@ -508,9 +608,11 @@ import hxmc.unsafe.UInt16;
 	public static function rb_mod_name(p0:I64):I64;
 	public static function rb_mod_remove_const(p0:I64, p1:I64):I64;
 	public static function rb_mod_remove_cvar(p0:I64, p1:I64):I64;
-	public static function rb_mod_sys_fail(p0:I64, p1:CString):Void;
+	@:hxmc.safe
+	public static function rb_mod_sys_fail(p0:I64, p1:String):Void;
 	public static function rb_mod_sys_fail_str(p0:I64, p1:I64):Void;
-	public static function rb_mod_syserr_fail(p0:I64, p1:Int, p2:CString):Void;
+	@:hxmc.safe
+	public static function rb_mod_syserr_fail(p0:I64, p1:Int, p2:String):Void;
 	public static function rb_mod_syserr_fail_str(p0:I64, p1:Int, p2:I64):Void;
 	public static function rb_module_new():I64;
 	public static function rb_must_asciicompat(p0:I64):Void;
@@ -518,7 +620,7 @@ import hxmc.unsafe.UInt16;
 	public static function rb_mutex_locked_p(mutex:I64):I64;
 	public static function rb_mutex_new():I64;
 	public static function rb_mutex_sleep(self:I64, timeout:I64):I64;
-	public static function rb_mutex_synchronize(mutex:I64, func:Ptr, arg:I64):I64;
+	public static function rb_mutex_synchronize(mutex:I64, func:I64 -> I64, arg:I64):I64;
 	public static function rb_mutex_trylock(mutex:I64):I64;
 	public static function rb_mutex_unlock(mutex:I64):I64;
 	public static function rb_name_class(p0:I64, p1:I64):Void;
@@ -545,7 +647,8 @@ import hxmc.unsafe.UInt16;
 	public static function rb_obj_as_string(p0:I64):I64;
 	public static function rb_obj_call_init(p0:I64, p1:Int, p2:Ptr):Void;
 	public static function rb_obj_class(p0:I64):I64;
-	public static function rb_obj_classname(p0:I64):CString;
+	@:hxmc.safe
+	public static function rb_obj_classname(p0:I64):String;
 	public static function rb_obj_clone(p0:I64):I64;
 	public static function rb_obj_dup(p0:I64):I64;
 	public static function rb_obj_freeze(p0:I64):I64;
@@ -576,35 +679,48 @@ import hxmc.unsafe.UInt16;
 	public static function rb_obj_untrusted(p0:I64):I64;
 	public static function rb_out_of_int(num:I64):Void;
 	public static function rb_p(p0:I64):Void;
-	public static function rb_path2class(p0:CString):I64;
-	public static function rb_path_check(p0:CString):Int;
+	@:hxmc.safe
+	public static function rb_path2class(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_path_check(p0:String):Int;
 	public static function rb_path_to_class(p0:I64):I64;
 	public static function rb_pipe(pipes:Ptr):Int;
 	public static function rb_prepend_module(p0:I64, p1:I64):Void;
 	public static function rb_proc_arity(p0:I64):Int;
 	public static function rb_proc_call(p0:I64, p1:I64):I64;
 	public static function rb_proc_call_with_block(p0:I64, argc:Int, argv:Ptr, p3:I64):I64;
-	public static function rb_proc_exec(p0:CString):Int;
+	@:hxmc.safe
+	public static function rb_proc_exec(p0:String):Int;
 	public static function rb_proc_lambda_p(p0:I64):I64;
-	public static function rb_proc_new(p0:Ptr, p1:I64):I64;
+	public static function rb_proc_new(p0:() -> I64, p1:I64):I64;
 	public static function rb_proc_times(p0:I64):I64;
-	public static function rb_protect(p0:Ptr, p1:I64, p2:Ptr):I64;
-	public static function rb_provide(p0:CString):Void;
-	public static function rb_provided(p0:CString):Int;
+	@:hxmc.len(p2, 1)
+	public static function rb_protect(p0:I64 -> I64, p1:I64, p2:Span<Int>):I64;
+	@:hxmc.safe
+	public static function rb_provide(p0:String):Void;
+	@:hxmc.safe
+	public static function rb_provided(p0:String):Int;
 	public static function rb_random_bytes(rnd:I64, n:I64):I64;
 	public static function rb_random_int(rnd:I64, max:I64):I64;
 	public static function rb_random_int32(rnd:I64):Int;
 	public static function rb_random_real(rnd:I64):Float;
 	public static function rb_random_ulong_limited(rnd:I64, limit:I64):I64;
-	public static function rb_range_beg_len(p0:I64, p1:Ptr, p2:Ptr, p3:I64, p4:Int):I64;
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	public static function rb_range_beg_len(p0:I64, p1:Span<I64>, p2:Span<I64>, p3:I64, p4:Int):I64;
 	public static function rb_range_new(p0:I64, p1:I64, p2:Int):I64;
-	public static function rb_range_values(range:I64, begp:Ptr, endp:Ptr, exclp:Ptr):Int;
+	@:hxmc.len(begp, 1)
+	@:hxmc.len(endp, 1)
+	@:hxmc.len(exclp, 1)
+	public static function rb_range_values(range:I64, begp:Span<I64>, endp:Span<I64>, exclp:Span<Int>):Int;
 	public static function rb_rational_den(rat:I64):I64;
 	public static function rb_rational_new(p0:I64, p1:I64):I64;
 	public static function rb_rational_num(rat:I64):I64;
 	public static function rb_rational_raw(p0:I64, p1:I64):I64;
-	public static function rb_readwrite_sys_fail(p0:Rb_io_wait_readwrite, p1:CString):Void;
-	public static function rb_readwrite_syserr_fail(p0:Rb_io_wait_readwrite, p1:Int, p2:CString):Void;
+	@:hxmc.safe
+	public static function rb_readwrite_sys_fail(p0:Rb_io_wait_readwrite, p1:String):Void;
+	@:hxmc.safe
+	public static function rb_readwrite_syserr_fail(p0:Rb_io_wait_readwrite, p1:Int, p2:String):Void;
 	public static function rb_reg_alloc():I64;
 	public static function rb_reg_backref_number(match:I64, backref:I64):Int;
 	public static function rb_reg_init_str(re:I64, s:I64, options:Int):I64;
@@ -614,17 +730,20 @@ import hxmc.unsafe.UInt16;
 	public static function rb_reg_match_last(p0:I64):I64;
 	public static function rb_reg_match_post(p0:I64):I64;
 	public static function rb_reg_match_pre(p0:I64):I64;
-	public static function rb_reg_new(p0:CString, p1:I64, p2:Int):I64;
+	@:hxmc.safe
+	public static function rb_reg_new(p0:String, p1:I64, p2:Int):I64;
 	public static function rb_reg_new_str(p0:I64, p1:Int):I64;
 	public static function rb_reg_nth_defined(p0:Int, p1:I64):I64;
 	public static function rb_reg_nth_match(p0:Int, p1:I64):I64;
 	public static function rb_reg_options(p0:I64):Int;
-	public static function rb_remove_event_hook(func:Ptr):Int;
-	public static function rb_remove_method(p0:I64, p1:CString):Void;
+	public static function rb_remove_event_hook(func:(Int, I64, I64, I64, I64) -> Void):Int;
+	@:hxmc.safe
+	public static function rb_remove_method(p0:I64, p1:String):Void;
 	public static function rb_remove_method_id(p0:I64, p1:I64):Void;
-	public static function rb_require(p0:CString):I64;
+	@:hxmc.safe
+	public static function rb_require(p0:String):I64;
 	public static function rb_require_safe(p0:I64, p1:Int):I64;
-	public static function rb_rescue(p0:Ptr, p1:I64, p2:Ptr, p3:I64):I64;
+	public static function rb_rescue(p0:() -> I64, p1:I64, p2:() -> I64, p3:I64):I64;
 	public static function rb_reserved_fd_p(fd:Int):Int;
 	public static function rb_reset_random_seed():Void;
 	public static function rb_respond_to(p0:I64, p1:I64):Int;
@@ -633,16 +752,18 @@ import hxmc.unsafe.UInt16;
 	public static function rb_safe_level():Int;
 	public static function rb_secure(p0:Int):Void;
 	public static function rb_secure_update(p0:I64):Void;
-	public static function rb_set_class_path(p0:I64, p1:I64, p2:CString):Void;
+	@:hxmc.safe
+	public static function rb_set_class_path(p0:I64, p1:I64, p2:String):Void;
 	public static function rb_set_class_path_string(p0:I64, p1:I64, p2:I64):Void;
-	public static function rb_set_end_proc(p0:Ptr, p1:I64):Void;
+	public static function rb_set_end_proc(p0:I64 -> Void, p1:I64):Void;
 	public static function rb_set_errinfo(p0:I64):Void;
 	public static function rb_set_safe_level(p0:Int):Void;
 	public static function rb_set_safe_level_force(p0:Int):Void;
 	public static function rb_singleton_class(p0:I64):I64;
 	public static function rb_singleton_class_attached(p0:I64, p1:I64):Void;
 	public static function rb_singleton_class_clone(p0:I64):I64;
-	public static function rb_sourcefile():CString;
+	@:hxmc.safe
+	public static function rb_sourcefile():String;
 	public static function rb_sourceline():Int;
 	public static function rb_spawn(p0:Int, p1:Ptr):Int;
 	public static function rb_spawn_err(p0:Int, p1:Ptr, p2:Ptr, p3:I64):Int;
@@ -653,16 +774,24 @@ import hxmc.unsafe.UInt16;
 	@:deprecated
 	public static function rb_str_associated():Void;
 	public static function rb_str_buf_append(p0:I64, p1:I64):I64;
-	public static function rb_str_buf_cat(p0:I64, p1:CString, p2:I64):I64;
-	public static function rb_str_buf_cat2(p0:I64, p1:CString):I64;
-	public static function rb_str_buf_cat_ascii(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_str_buf_cat(p0:I64, p1:String, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_str_buf_cat2(p0:I64, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_str_buf_cat_ascii(p0:I64, p1:String):I64;
 	public static function rb_str_buf_new(p0:I64):I64;
-	public static function rb_str_buf_new2(p0:CString):I64;
-	public static function rb_str_buf_new_cstr(p0:CString):I64;
+	@:hxmc.safe
+	public static function rb_str_buf_new2(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_str_buf_new_cstr(p0:String):I64;
 	public static function rb_str_capacity(p0:I64):I64;
-	public static function rb_str_cat(p0:I64, p1:CString, p2:I64):I64;
-	public static function rb_str_cat2(p0:I64, p1:CString):I64;
-	public static function rb_str_cat_cstr(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_str_cat(p0:I64, p1:String, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_str_cat2(p0:I64, p1:String):I64;
+	@:hxmc.safe
+	public static function rb_str_cat_cstr(p0:I64, p1:String):I64;
 	public static function rb_str_cmp(p0:I64, p1:I64):Int;
 	public static function rb_str_comparable(p0:I64, p1:I64):Int;
 	public static function rb_str_concat(p0:I64, p1:I64):I64;
@@ -686,12 +815,16 @@ import hxmc.unsafe.UInt16;
 	public static function rb_str_locktmp(p0:I64):I64;
 	public static function rb_str_modify(p0:I64):Void;
 	public static function rb_str_modify_expand(p0:I64, p1:I64):Void;
-	public static function rb_str_new(p0:CString, p1:I64):I64;
-	public static function rb_str_new_cstr(p0:CString):I64;
+	@:hxmc.safe
+	public static function rb_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_str_new_cstr(p0:String):I64;
 	public static function rb_str_new_frozen(p0:I64):I64;
 	public static function rb_str_new_shared(p0:I64):I64;
-	public static function rb_str_new_static(p0:CString, p1:I64):I64;
-	public static function rb_str_new_with_class(p0:I64, p1:CString, p2:I64):I64;
+	@:hxmc.safe
+	public static function rb_str_new_static(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_str_new_with_class(p0:I64, p1:String, p2:I64):I64;
 	public static function rb_str_offset(p0:I64, p1:I64):I64;
 	public static function rb_str_plus(p0:I64, p1:I64):I64;
 	public static function rb_str_replace(p0:I64, p1:I64):I64;
@@ -699,12 +832,15 @@ import hxmc.unsafe.UInt16;
 	public static function rb_str_resurrect(str:I64):I64;
 	public static function rb_str_scrub(p0:I64, p1:I64):I64;
 	public static function rb_str_set_len(p0:I64, p1:I64):Void;
-	public static function rb_str_setter(p0:I64, p1:I64, p2:Ptr):Void;
+	@:hxmc.len(p2, 1)
+	public static function rb_str_setter(p0:I64, p1:I64, p2:Span<I64>):Void;
 	public static function rb_str_shared_replace(p0:I64, p1:I64):Void;
-	public static function rb_str_split(p0:I64, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_str_split(p0:I64, p1:String):I64;
 	public static function rb_str_strlen(p0:I64):I64;
 	public static function rb_str_sublen(p0:I64, p1:I64):I64;
-	public static function rb_str_subpos(p0:I64, p1:I64, p2:Ptr):Ptr;
+	@:hxmc.len(p2, 1)
+	public static function rb_str_subpos(p0:I64, p1:I64, p2:Span<I64>):Ptr;
 	public static function rb_str_subseq(p0:I64, p1:I64, p2:I64):I64;
 	public static function rb_str_substr(p0:I64, p1:I64, p2:I64):I64;
 	public static function rb_str_succ(p0:I64):I64;
@@ -716,9 +852,12 @@ import hxmc.unsafe.UInt16;
 	public static function rb_str_unlocktmp(p0:I64):I64;
 	public static function rb_str_update(p0:I64, p1:I64, p2:I64, p3:I64):Void;
 	public static function rb_str_vcatf(p0:I64, p1:CString, p2:Ptr):I64;
-	public static function rb_string_value(p0:Ptr):I64;
-	public static function rb_string_value_cstr(p0:Ptr):Ptr;
-	public static function rb_string_value_ptr(p0:Ptr):Ptr;
+	@:hxmc.len(p0, 1)
+	public static function rb_string_value(p0:Span<I64>):I64;
+	@:hxmc.len(p0, 1)
+	public static function rb_string_value_cstr(p0:Span<I64>):Ptr;
+	@:hxmc.len(p0, 1)
+	public static function rb_string_value_ptr(p0:Span<I64>):Ptr;
 	public static function rb_struct_alloc(p0:I64, p1:I64):I64;
 	public static function rb_struct_alloc_noinit(p0:I64):I64;
 	public static function rb_struct_aref(p0:I64, p1:I64):I64;
@@ -735,24 +874,34 @@ import hxmc.unsafe.UInt16;
 	public static function rb_sym_all_symbols():I64;
 	public static function rb_sym_interned_p(p0:I64):Int;
 	public static function rb_sym_to_s(p0:I64):I64;
-	public static function rb_symname_p(p0:CString):Int;
-	public static function rb_sys_fail(p0:CString):Void;
+	@:hxmc.safe
+	public static function rb_symname_p(p0:String):Int;
+	@:hxmc.safe
+	public static function rb_sys_fail(p0:String):Void;
 	public static function rb_sys_fail_str(p0:I64):Void;
-	public static function rb_syserr_fail(p0:Int, p1:CString):Void;
+	@:hxmc.safe
+	public static function rb_syserr_fail(p0:Int, p1:String):Void;
 	public static function rb_syserr_fail_str(p0:Int, p1:I64):Void;
-	public static function rb_syserr_new(p0:Int, p1:CString):I64;
+	@:hxmc.safe
+	public static function rb_syserr_new(p0:Int, p1:String):I64;
 	public static function rb_syserr_new_str(n:Int, arg:I64):I64;
 	public static function rb_syswait(pid:Int):Void;
-	public static function rb_tainted_str_new(p0:CString, p1:I64):I64;
-	public static function rb_tainted_str_new_cstr(p0:CString):I64;
+	@:hxmc.safe
+	public static function rb_tainted_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_tainted_str_new_cstr(p0:String):I64;
 	public static function rb_thread_alone():Int;
 	public static function rb_thread_atfork():Void;
 	public static function rb_thread_atfork_before_exec():Void;
 	public static function rb_thread_check_ints():Void;
-	public static function rb_thread_create(p0:Ptr, p1:Ptr):I64;
+	public static function rb_thread_create(p0:() -> I64, p1:Ptr):I64;
 	public static function rb_thread_current():I64;
 	public static function rb_thread_fd_close(p0:Int):Void;
-	public static function rb_thread_fd_select(p0:Int, p1:Ptr, p2:Ptr, p3:Ptr, p4:Ptr):Int;
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	@:hxmc.len(p3, 1)
+	@:hxmc.len(p4, 1)
+	public static function rb_thread_fd_select(p0:Int, p1:Span<Rb_fdset_t>, p2:Span<Rb_fdset_t>, p3:Span<Rb_fdset_t>, p4:Span<Timeval>):Int;
 	public static function rb_thread_fd_writable(p0:Int):Int;
 	public static function rb_thread_interrupted(thval:I64):Int;
 	public static function rb_thread_kill(p0:I64):I64;
@@ -769,7 +918,8 @@ import hxmc.unsafe.UInt16;
 	public static function rb_thread_wait_for(p0:Timeval):Void;
 	public static function rb_thread_wakeup(p0:I64):I64;
 	public static function rb_thread_wakeup_alive(p0:I64):I64;
-	public static function rb_throw(p0:CString, p1:I64):Void;
+	@:hxmc.safe
+	public static function rb_throw(p0:String, p1:I64):Void;
 	public static function rb_throw_obj(p0:I64, p1:I64):Void;
 	public static function rb_time_interval(num:I64):Timeval;
 	public static function rb_time_nano_new(p0:I64, p1:I64):I64;
@@ -777,10 +927,12 @@ import hxmc.unsafe.UInt16;
 	public static function rb_time_num_new(p0:I64, p1:I64):I64;
 	public static function rb_time_succ(p0:I64):I64;
 	public static function rb_time_timespec(time:I64):Timespec;
-	public static function rb_time_timespec_new(p0:Ptr, p1:Int):I64;
+	@:hxmc.len(p0, 1)
+	public static function rb_time_timespec_new(p0:ReadOnlySpan<Timespec>, p1:Int):I64;
 	public static function rb_time_timeval(time:I64):Timeval;
 	public static function rb_time_utc_offset(time:I64):I64;
-	public static function rb_timespec_now(p0:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function rb_timespec_now(p0:Span<Timespec>):Void;
 	public static function rb_to_float(p0:I64):I64;
 	public static function rb_to_id(p0:I64):I64;
 	public static function rb_to_int(p0:I64):I64;
@@ -794,21 +946,30 @@ import hxmc.unsafe.UInt16;
 	public static function rb_ull2inum(p0:I64):I64;
 	public static function rb_undef(p0:I64, p1:I64):Void;
 	public static function rb_undef_alloc_func(p0:I64):Void;
-	public static function rb_undef_method(p0:I64, p1:CString):Void;
+	@:hxmc.safe
+	public static function rb_undef_method(p0:I64, p1:String):Void;
 	public static function rb_undefine_finalizer(p0:I64):I64;
 	public static function rb_update_max_fd(fd:Int):Void;
-	public static function rb_usascii_str_new(p0:CString, p1:I64):I64;
-	public static function rb_usascii_str_new_cstr(p0:CString):I64;
-	public static function rb_usascii_str_new_static(p0:CString, p1:I64):I64;
-	public static function rb_utf8_str_new(p0:CString, p1:I64):I64;
-	public static function rb_utf8_str_new_cstr(p0:CString):I64;
-	public static function rb_utf8_str_new_static(p0:CString, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_usascii_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_usascii_str_new_cstr(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_usascii_str_new_static(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_utf8_str_new(p0:String, p1:I64):I64;
+	@:hxmc.safe
+	public static function rb_utf8_str_new_cstr(p0:String):I64;
+	@:hxmc.safe
+	public static function rb_utf8_str_new_static(p0:String, p1:I64):I64;
 	public static function rb_uv_to_utf8(p0:Ptr, p1:I64):Int;
 	public static function rb_varargs_bad_length(p0:Int, p1:Int):Int;
 	public static function rb_vsprintf(p0:CString, p1:Ptr):I64;
 	public static function rb_waitpid(pid:Int, status:Ptr, flags:Int):Int;
-	public static function rb_write_error(p0:CString):Void;
-	public static function rb_write_error2(p0:CString, p1:I64):Void;
+	@:hxmc.safe
+	public static function rb_write_error(p0:String):Void;
+	@:hxmc.safe
+	public static function rb_write_error2(p0:String, p1:I64):Void;
 	public static function rb_yield(p0:I64):I64;
 	public static function rb_yield_block(p0:I64, p1:I64, p2:Int, p3:Ptr, p4:I64):I64;
 	public static function rb_yield_splat(p0:I64):I64;
@@ -820,18 +981,21 @@ import hxmc.unsafe.UInt16;
 	public static function ruby_executable_node(n:Ptr, status:Ptr):Int;
 	public static function ruby_finalize():Void;
 	public static function ruby_glob(p0:CString, p1:Int, p2:Ptr, p3:I64):Int;
-	public static function ruby_incpush(p0:CString):Void;
+	@:hxmc.safe
+	public static function ruby_incpush(p0:String):Void;
 	public static function ruby_init():Void;
 	public static function ruby_init_loadpath():Void;
-	public static function ruby_init_stack(p0:Ptr):Void;
+	@:hxmc.len(p0, 1)
+	public static function ruby_init_stack(p0:Span<I64>):Void;
 	public static function ruby_malloc_size_overflow(p0:I64, p1:I64):Void;
 	public static function ruby_native_thread_p():Int;
 	public static function ruby_options(argc:Int, argv:Ptr):Ptr;
-	public static function ruby_posix_signal(p0:Int, p1:Ptr):Void;
+	public static function ruby_posix_signal(p0:Int, p1:Int -> Void):Void;
 	public static function ruby_process_options(p0:Int, p1:Ptr):Ptr;
 	public static function ruby_prog_init():Void;
 	public static function ruby_run_node(n:Ptr):Int;
-	public static function ruby_script(name:CString):Void;
+	@:hxmc.safe
+	public static function ruby_script(name:String):Void;
 	public static function ruby_set_argv(p0:Int, p1:Ptr):Void;
 	public static function ruby_set_script_name(name:I64):Void;
 	public static function ruby_set_stack_size(p0:I64):Void;
@@ -839,12 +1003,14 @@ import hxmc.unsafe.UInt16;
 	public static function ruby_show_copyright():Void;
 	public static function ruby_show_version():Void;
 	public static function ruby_sig_finalize():Void;
-	public static function ruby_signal_name(p0:Int):CString;
+	@:hxmc.safe
+	public static function ruby_signal_name(p0:Int):String;
 	public static function ruby_stack_check():Int;
 	public static function ruby_stack_length(p0:Ptr):I64;
 	public static function ruby_stop(p0:Int):Void;
 	public static function ruby_strtoul(str:CString, endptr:Ptr, base:Int):I64;
-	public static function ruby_sysinit(argc:Ptr, argv:Ptr):Void;
+	@:hxmc.len(argc, 1)
+	public static function ruby_sysinit(argc:Span<Int>, argv:Ptr):Void;
 	public static function ruby_vsnprintf(str:Ptr, n:I64, fmt:CString, ap:Ptr):Int;
 	public static function ruby_xcalloc(p0:I64, p1:I64):Ptr;
 	public static function ruby_xfree(p0:Ptr):Void;
@@ -852,17 +1018,33 @@ import hxmc.unsafe.UInt16;
 	public static function ruby_xmalloc2(p0:I64, p1:I64):Ptr;
 	public static function ruby_xrealloc(p0:Ptr, p1:I64):Ptr;
 	public static function ruby_xrealloc2(p0:Ptr, p1:I64, p2:I64):Ptr;
-	public static function st_add_direct(p0:Ptr, p1:I64, p2:I64):Void;
-	public static function st_cleanup_safe(p0:Ptr, p1:I64):Void;
-	public static function st_clear(p0:Ptr):Void;
-	public static function st_copy(p0:Ptr):Ptr;
-	public static function st_delete(p0:Ptr, p1:Ptr, p2:Ptr):Int;
-	public static function st_delete_safe(p0:Ptr, p1:Ptr, p2:Ptr, p3:I64):Int;
-	public static function st_foreach(p0:Ptr, p1:Ptr, p2:I64):Int;
-	public static function st_foreach_check(p0:Ptr, p1:Ptr, p2:I64, p3:I64):Int;
-	public static function st_foreach_safe(p0:Ptr, p1:Ptr, p2:I64):Void;
-	public static function st_free_table(p0:Ptr):Void;
-	public static function st_get_key(p0:Ptr, p1:I64, p2:Ptr):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_add_direct(p0:Span<St_table>, p1:I64, p2:I64):Void;
+	@:hxmc.len(p0, 1)
+	public static function st_cleanup_safe(p0:Span<St_table>, p1:I64):Void;
+	@:hxmc.len(p0, 1)
+	public static function st_clear(p0:Span<St_table>):Void;
+	@:hxmc.len(p0, 1)
+	public static function st_copy(p0:Span<St_table>):Ptr;
+	@:hxmc.len(p0, 1)
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	public static function st_delete(p0:Span<St_table>, p1:Span<I64>, p2:Span<I64>):Int;
+	@:hxmc.len(p0, 1)
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	public static function st_delete_safe(p0:Span<St_table>, p1:Span<I64>, p2:Span<I64>, p3:I64):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_foreach(p0:Span<St_table>, p1:() -> Int, p2:I64):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_foreach_check(p0:Span<St_table>, p1:() -> Int, p2:I64, p3:I64):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_foreach_safe(p0:Span<St_table>, p1:() -> Int, p2:I64):Void;
+	@:hxmc.len(p0, 1)
+	public static function st_free_table(p0:Span<St_table>):Void;
+	@:hxmc.len(p0, 1)
+	@:hxmc.len(p2, 1)
+	public static function st_get_key(p0:Span<St_table>, p1:I64, p2:Span<I64>):Int;
 	public static function st_hash(ptr:Ptr, len:I64, h:I64):I64;
 	public static function st_hash_end(h:I64):I64;
 	public static function st_hash_start(h:I64):I64;
@@ -874,20 +1056,33 @@ import hxmc.unsafe.UInt16;
 	public static function st_init_strcasetable_with_size(p0:I64):Ptr;
 	public static function st_init_strtable():Ptr;
 	public static function st_init_strtable_with_size(p0:I64):Ptr;
-	public static function st_init_table(p0:Ptr):Ptr;
-	public static function st_init_table_with_size(p0:Ptr, p1:I64):Ptr;
-	public static function st_insert(p0:Ptr, p1:I64, p2:I64):Int;
-	public static function st_insert2(p0:Ptr, p1:I64, p2:I64, p3:Ptr):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_init_table(p0:ReadOnlySpan<St_hash_type>):Ptr;
+	@:hxmc.len(p0, 1)
+	public static function st_init_table_with_size(p0:ReadOnlySpan<St_hash_type>, p1:I64):Ptr;
+	@:hxmc.len(p0, 1)
+	public static function st_insert(p0:Span<St_table>, p1:I64, p2:I64):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_insert2(p0:Span<St_table>, p1:I64, p2:I64, p3:I64 -> I64):Int;
 	public static function st_keys(table:Ptr, keys:Ptr, size:I64):I64;
 	public static function st_keys_check(table:Ptr, keys:Ptr, size:I64, never:I64):I64;
-	public static function st_locale_insensitive_strcasecmp(s1:CString, s2:CString):Int;
-	public static function st_locale_insensitive_strncasecmp(s1:CString, s2:CString, n:I64):Int;
-	public static function st_lookup(p0:Ptr, p1:I64, p2:Ptr):Int;
-	public static function st_memsize(p0:Ptr):I64;
+	@:hxmc.safe
+	public static function st_locale_insensitive_strcasecmp(s1:String, s2:String):Int;
+	@:hxmc.safe
+	public static function st_locale_insensitive_strncasecmp(s1:String, s2:String, n:I64):Int;
+	@:hxmc.len(p0, 1)
+	@:hxmc.len(p2, 1)
+	public static function st_lookup(p0:Span<St_table>, p1:I64, p2:Span<I64>):Int;
+	@:hxmc.len(p0, 1)
+	public static function st_memsize(p0:ReadOnlySpan<St_table>):I64;
 	public static function st_numcmp(p0:I64, p1:I64):Int;
 	public static function st_numhash(p0:I64):I64;
-	public static function st_shift(p0:Ptr, p1:Ptr, p2:Ptr):Int;
-	public static function st_update(table:Ptr, key:I64, func:Ptr, arg:I64):Int;
+	@:hxmc.len(p0, 1)
+	@:hxmc.len(p1, 1)
+	@:hxmc.len(p2, 1)
+	public static function st_shift(p0:Span<St_table>, p1:Span<I64>, p2:Span<I64>):Int;
+	@:hxmc.len(table, 1)
+	public static function st_update(table:Span<St_table>, key:I64, func:Ptr, arg:I64):Int;
 	public static function st_values(table:Ptr, values:Ptr, size:I64):I64;
 	public static function st_values_check(table:Ptr, values:Ptr, size:I64, never:I64):I64;
 	public static var rb_argv0 : I64;

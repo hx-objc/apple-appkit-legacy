@@ -2,7 +2,7 @@
 package opengl;
 
 import hxmc.I64;
-import hxmc.unsafe.CString;
+import hxmc.Span;
 import hxmc.unsafe.Float32;
 import hxmc.unsafe.Int16;
 import hxmc.unsafe.Int8;
@@ -13,7 +13,8 @@ import iosurface.IOSurface;
 
 @:hxmc.c @:hxmc.framework("OpenGL") extern class OpenGL {
 	@:deprecated
-	public static function CGLChoosePixelFormat(attribs:Ptr, pix:Ptr, npix:Ptr):CGLError;
+	@:hxmc.len(npix, 1)
+	public static function CGLChoosePixelFormat(attribs:Ptr, pix:Ptr, npix:Span<Int>):CGLError;
 	@:deprecated
 	public static function CGLClearDrawable(ctx:Ptr):CGLError;
 	@:deprecated
@@ -23,11 +24,18 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function CGLCreatePBuffer(width:Int, height:Int, target:Int, internalFormat:Int, max_level:Int, pbuffer:Ptr):CGLError;
 	@:deprecated
-	public static function CGLDescribePBuffer(obj:Ptr, width:Ptr, height:Ptr, target:Ptr, internalFormat:Ptr, mipmap:Ptr):CGLError;
+	@:hxmc.len(width, 1)
+	@:hxmc.len(height, 1)
+	@:hxmc.len(target, 1)
+	@:hxmc.len(internalFormat, 1)
+	@:hxmc.len(mipmap, 1)
+	public static function CGLDescribePBuffer(obj:Ptr, width:Span<Int>, height:Span<Int>, target:Span<Int>, internalFormat:Span<Int>, mipmap:Span<Int>):CGLError;
 	@:deprecated
-	public static function CGLDescribePixelFormat(pix:Ptr, pix_num:Int, attrib:CGLPixelFormatAttribute, value:Ptr):CGLError;
+	@:hxmc.len(value, 1)
+	public static function CGLDescribePixelFormat(pix:Ptr, pix_num:Int, attrib:CGLPixelFormatAttribute, value:Span<Int>):CGLError;
 	@:deprecated
-	public static function CGLDescribeRenderer(rend:Ptr, rend_num:Int, prop:CGLRendererProperty, value:Ptr):CGLError;
+	@:hxmc.len(value, 1)
+	public static function CGLDescribeRenderer(rend:Ptr, rend_num:Int, prop:CGLRendererProperty, value:Span<Int>):CGLError;
 	@:deprecated
 	public static function CGLDestroyContext(ctx:Ptr):CGLError;
 	@:deprecated
@@ -41,7 +49,8 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function CGLEnable(ctx:Ptr, pname:CGLContextEnable):CGLError;
 	@:deprecated
-	public static function CGLErrorString(error:CGLError):CString;
+	@:hxmc.safe
+	public static function CGLErrorString(error:CGLError):String;
 	@:deprecated
 	public static function CGLFlushDrawable(ctx:Ptr):CGLError;
 	public static function CGLGetContextRetainCount(ctx:Ptr):Int;
@@ -49,11 +58,17 @@ import iosurface.IOSurface;
 	public static function CGLGetDeviceFromGLRenderer(rendererID:Int):Ptr;
 	public static function CGLGetGlobalOption(pname:CGLGlobalOption, params:Ptr):CGLError;
 	@:deprecated
-	public static function CGLGetOffScreen(ctx:Ptr, width:Ptr, height:Ptr, rowbytes:Ptr, baseaddr:Ptr):CGLError;
+	@:hxmc.len(width, 1)
+	@:hxmc.len(height, 1)
+	public static function CGLGetOffScreen(ctx:Ptr, width:Span<Int>, height:Span<Int>, rowbytes:Ptr, baseaddr:Ptr):CGLError;
 	@:deprecated
-	public static function CGLGetOption(pname:CGLGlobalOption, param:Ptr):CGLError;
+	@:hxmc.len(param, 1)
+	public static function CGLGetOption(pname:CGLGlobalOption, param:Span<Int>):CGLError;
 	@:deprecated
-	public static function CGLGetPBuffer(ctx:Ptr, pbuffer:Ptr, face:Ptr, level:Ptr, screen:Ptr):CGLError;
+	@:hxmc.len(face, 1)
+	@:hxmc.len(level, 1)
+	@:hxmc.len(screen, 1)
+	public static function CGLGetPBuffer(ctx:Ptr, pbuffer:Ptr, face:Span<Int>, level:Span<Int>, screen:Span<Int>):CGLError;
 	@:deprecated
 	public static function CGLGetPBufferRetainCount(pbuffer:Ptr):Int;
 	@:deprecated
@@ -64,12 +79,15 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function CGLGetVersion(majorvers:Ptr, minorvers:Ptr):Void;
 	@:deprecated
-	public static function CGLGetVirtualScreen(ctx:Ptr, screen:Ptr):CGLError;
+	@:hxmc.len(screen, 1)
+	public static function CGLGetVirtualScreen(ctx:Ptr, screen:Span<Int>):CGLError;
 	@:deprecated
-	public static function CGLIsEnabled(ctx:Ptr, pname:CGLContextEnable, enable:Ptr):CGLError;
+	@:hxmc.len(enable, 1)
+	public static function CGLIsEnabled(ctx:Ptr, pname:CGLContextEnable, enable:Span<Int>):CGLError;
 	public static function CGLLockContext(ctx:Ptr):CGLError;
 	@:deprecated
-	public static function CGLQueryRendererInfo(display_mask:Int, rend:Ptr, nrend:Ptr):CGLError;
+	@:hxmc.len(nrend, 1)
+	public static function CGLQueryRendererInfo(display_mask:Int, rend:Ptr, nrend:Span<Int>):CGLError;
 	public static function CGLReleaseContext(ctx:Ptr):Void;
 	@:deprecated
 	public static function CGLReleasePBuffer(pbuffer:Ptr):Void;
@@ -673,7 +691,8 @@ import iosurface.IOSurface;
 	public static function glGetBufferSubData(target:Int, offset:I64, size:I64, data:Ptr):Void;
 	public static function glGetBufferSubDataARB(target:Int, offset:I64, size:I64, data:Ptr):Void;
 	@:deprecated
-	public static function glGetClipPlane(plane:Int, equation:Ptr):Void;
+	@:hxmc.len(equation, 1)
+	public static function glGetClipPlane(plane:Int, equation:Span<Float>):Void;
 	@:deprecated
 	public static function glGetColorTable(target:Int, format:Int, type:Int, table:Ptr):Void;
 	@:deprecated
@@ -690,13 +709,15 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function glGetConvolutionParameteriv(target:Int, pname:Int, params:Ptr):Void;
 	@:deprecated
-	public static function glGetDoublei_v(target:Int, index:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function glGetDoublei_v(target:Int, index:Int, data:Span<Float>):Void;
 	@:deprecated
 	public static function glGetDoublev(pname:Int, params:Ptr):Void;
 	@:deprecated
 	public static function glGetError():Int;
 	@:deprecated
-	public static function glGetFloati_v(target:Int, index:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function glGetFloati_v(target:Int, index:Int, data:Span<Float32>):Void;
 	@:deprecated
 	public static function glGetFloatv(pname:Int, params:Ptr):Void;
 	@:deprecated
@@ -716,12 +737,14 @@ import iosurface.IOSurface;
 	public static function glGetHistogramParameteriv(target:Int, pname:Int, params:Ptr):Void;
 	public static function glGetInfoLogARB(obj:Ptr, maxLength:Int, length:Ptr, infoLog:Ptr):Void;
 	@:deprecated
-	public static function glGetInteger64i_v(target:Int, index:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function glGetInteger64i_v(target:Int, index:Int, data:Span<I64>):Void;
 	@:deprecated
 	public static function glGetInteger64v(pname:Int, params:Ptr):Void;
 	public static function glGetIntegerIndexedvEXT(param:Int, index:Int, values:Ptr):Void;
 	@:deprecated
-	public static function glGetIntegeri_v(target:Int, index:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function glGetIntegeri_v(target:Int, index:Int, data:Span<Int>):Void;
 	@:deprecated
 	public static function glGetIntegerv(pname:Int, params:Ptr):Void;
 	@:deprecated
@@ -729,11 +752,14 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function glGetLightiv(light:Int, pname:Int, params:Ptr):Void;
 	@:deprecated
-	public static function glGetMapdv(target:Int, query:Int, v:Ptr):Void;
+	@:hxmc.len(v, 1)
+	public static function glGetMapdv(target:Int, query:Int, v:Span<Float>):Void;
 	@:deprecated
-	public static function glGetMapfv(target:Int, query:Int, v:Ptr):Void;
+	@:hxmc.len(v, 1)
+	public static function glGetMapfv(target:Int, query:Int, v:Span<Float32>):Void;
 	@:deprecated
-	public static function glGetMapiv(target:Int, query:Int, v:Ptr):Void;
+	@:hxmc.len(v, 1)
+	public static function glGetMapiv(target:Int, query:Int, v:Span<Int>):Void;
 	@:deprecated
 	public static function glGetMaterialfv(face:Int, pname:Int, params:Ptr):Void;
 	@:deprecated
@@ -745,7 +771,8 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function glGetMinmaxParameteriv(target:Int, pname:Int, params:Ptr):Void;
 	@:deprecated
-	public static function glGetMultisamplefv(pname:Int, index:Int, val:Ptr):Void;
+	@:hxmc.len(val, 1)
+	public static function glGetMultisamplefv(pname:Int, index:Int, val:Span<Float32>):Void;
 	public static function glGetObjectLabelEXT(type:Int, object:Int, bufSize:Int, length:Ptr, label:Ptr):Void;
 	public static function glGetObjectParameterfvARB(obj:Ptr, pname:Int, params:Ptr):Void;
 	public static function glGetObjectParameterivAPPLE(objectType:Int, name:Int, pname:Int, params:Ptr):Void;
@@ -811,7 +838,9 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function glGetShaderInfoLog(shader:Int, bufSize:Int, length:Ptr, infoLog:Ptr):Void;
 	@:deprecated
-	public static function glGetShaderPrecisionFormat(shadertype:Int, precisiontype:Int, range:Ptr, precision:Ptr):Void;
+	@:hxmc.len(range, 1)
+	@:hxmc.len(precision, 1)
+	public static function glGetShaderPrecisionFormat(shadertype:Int, precisiontype:Int, range:Span<Int>, precision:Span<Int>):Void;
 	@:deprecated
 	public static function glGetShaderSource(shader:Int, bufSize:Int, length:Ptr, source:Ptr):Void;
 	public static function glGetShaderSourceARB(obj:Ptr, maxLength:Int, length:Ptr, source:Ptr):Void;
@@ -929,7 +958,8 @@ import iosurface.IOSurface;
 	public static function glIndexubv(c:Ptr):Void;
 	@:deprecated
 	public static function glInitNames():Void;
-	public static function glInsertEventMarkerEXT(length:Int, marker:CString):Void;
+	@:hxmc.safe
+	public static function glInsertEventMarkerEXT(length:Int, marker:String):Void;
 	@:deprecated
 	public static function glInterleavedArrays(format:Int, stride:Int, pointer:Ptr):Void;
 	@:deprecated
@@ -1376,7 +1406,8 @@ import iosurface.IOSurface;
 	public static function glPushAttrib(mask:Int):Void;
 	@:deprecated
 	public static function glPushClientAttrib(mask:Int):Void;
-	public static function glPushGroupMarkerEXT(length:Int, marker:CString):Void;
+	@:hxmc.safe
+	public static function glPushGroupMarkerEXT(length:Int, marker:String):Void;
 	@:deprecated
 	public static function glPushMatrix():Void;
 	@:deprecated
@@ -2225,11 +2256,13 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function gluErrorString(error:Int):Ptr;
 	@:deprecated
-	public static function gluGetNurbsProperty(nurb:Ptr, property:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function gluGetNurbsProperty(nurb:Ptr, property:Int, data:Span<Float32>):Void;
 	@:deprecated
 	public static function gluGetString(name:Int):Ptr;
 	@:deprecated
-	public static function gluGetTessProperty(tess:Ptr, which:Int, data:Ptr):Void;
+	@:hxmc.len(data, 1)
+	public static function gluGetTessProperty(tess:Ptr, which:Int, data:Span<Float>):Void;
 	@:deprecated
 	public static function gluLoadSamplingMatrices(nurb:Ptr, model:Ptr, perspective:Ptr, view:Ptr):Void;
 	@:deprecated
@@ -2243,7 +2276,7 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function gluNextContour(tess:Ptr, type:Int):Void;
 	@:deprecated
-	public static function gluNurbsCallback(nurb:Ptr, which:Int, CallBackFunc:Ptr):Void;
+	public static function gluNurbsCallback(nurb:Ptr, which:Int, CallBackFunc:() -> Void):Void;
 	@:deprecated
 	public static function gluNurbsCallbackData(nurb:Ptr, userData:Ptr):Void;
 	@:deprecated
@@ -2261,13 +2294,17 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function gluPerspective(fovy:Float, aspect:Float, zNear:Float, zFar:Float):Void;
 	@:deprecated
-	public static function gluPickMatrix(x:Float, y:Float, delX:Float, delY:Float, viewport:Ptr):Void;
+	@:hxmc.len(viewport, 1)
+	public static function gluPickMatrix(x:Float, y:Float, delX:Float, delY:Float, viewport:Span<Int>):Void;
 	@:deprecated
-	public static function gluProject(objX:Float, objY:Float, objZ:Float, model:Ptr, proj:Ptr, view:Ptr, winX:Ptr, winY:Ptr, winZ:Ptr):Int;
+	@:hxmc.len(winX, 1)
+	@:hxmc.len(winY, 1)
+	@:hxmc.len(winZ, 1)
+	public static function gluProject(objX:Float, objY:Float, objZ:Float, model:Ptr, proj:Ptr, view:Ptr, winX:Span<Float>, winY:Span<Float>, winZ:Span<Float>):Int;
 	@:deprecated
 	public static function gluPwlCurve(nurb:Ptr, count:Int, data:Ptr, stride:Int, type:Int):Void;
 	@:deprecated
-	public static function gluQuadricCallback(quad:Ptr, which:Int, CallBackFunc:Ptr):Void;
+	public static function gluQuadricCallback(quad:Ptr, which:Int, CallBackFunc:() -> Void):Void;
 	@:deprecated
 	public static function gluQuadricDrawStyle(quad:Ptr, draw:Int):Void;
 	@:deprecated
@@ -2285,7 +2322,7 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function gluTessBeginPolygon(tess:Ptr, data:Ptr):Void;
 	@:deprecated
-	public static function gluTessCallback(tess:Ptr, which:Int, CallBackFunc:Ptr):Void;
+	public static function gluTessCallback(tess:Ptr, which:Int, CallBackFunc:() -> Void):Void;
 	@:deprecated
 	public static function gluTessEndContour(tess:Ptr):Void;
 	@:deprecated
@@ -2295,9 +2332,17 @@ import iosurface.IOSurface;
 	@:deprecated
 	public static function gluTessProperty(tess:Ptr, which:Int, data:Float):Void;
 	@:deprecated
-	public static function gluTessVertex(tess:Ptr, location:Ptr, data:Ptr):Void;
+	@:hxmc.len(location, 1)
+	public static function gluTessVertex(tess:Ptr, location:Span<Float>, data:Ptr):Void;
 	@:deprecated
-	public static function gluUnProject(winX:Float, winY:Float, winZ:Float, model:Ptr, proj:Ptr, view:Ptr, objX:Ptr, objY:Ptr, objZ:Ptr):Int;
+	@:hxmc.len(objX, 1)
+	@:hxmc.len(objY, 1)
+	@:hxmc.len(objZ, 1)
+	public static function gluUnProject(winX:Float, winY:Float, winZ:Float, model:Ptr, proj:Ptr, view:Ptr, objX:Span<Float>, objY:Span<Float>, objZ:Span<Float>):Int;
 	@:deprecated
-	public static function gluUnProject4(winX:Float, winY:Float, winZ:Float, clipW:Float, model:Ptr, proj:Ptr, view:Ptr, nearPlane:Float, farPlane:Float, objX:Ptr, objY:Ptr, objZ:Ptr, objW:Ptr):Int;
+	@:hxmc.len(objX, 1)
+	@:hxmc.len(objY, 1)
+	@:hxmc.len(objZ, 1)
+	@:hxmc.len(objW, 1)
+	public static function gluUnProject4(winX:Float, winY:Float, winZ:Float, clipW:Float, model:Ptr, proj:Ptr, view:Ptr, nearPlane:Float, farPlane:Float, objX:Span<Float>, objY:Span<Float>, objZ:Span<Float>, objW:Span<Float>):Int;
 }

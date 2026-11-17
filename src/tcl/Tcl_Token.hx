@@ -8,6 +8,7 @@ import hxmc.unsafe.CString;
 	public var start : CString;
 	public var size : Int;
 	public var numComponents : Int;
+	@:hxmc.unsafe
 	public inline function new(type:Int, start:CString, size:Int, numComponents:Int) {
 		this.type = type;
 		this.start = start;

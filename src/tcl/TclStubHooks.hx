@@ -7,6 +7,7 @@ import hxmc.unsafe.Ptr;
 	public var tclPlatStubs : Ptr;
 	public var tclIntStubs : Ptr;
 	public var tclIntPlatStubs : Ptr;
+	@:hxmc.unsafe
 	public inline function new(tclPlatStubs:Ptr, tclIntStubs:Ptr, tclIntPlatStubs:Ptr) {
 		this.tclPlatStubs = tclPlatStubs;
 		this.tclIntStubs = tclIntStubs;

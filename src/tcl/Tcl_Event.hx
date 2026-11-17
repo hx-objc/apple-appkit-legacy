@@ -6,6 +6,7 @@ import hxmc.unsafe.Ptr;
 @:hxmc.struct class Tcl_Event {
 	public var proc : Ptr;
 	public var nextPtr : Ptr;
+	@:hxmc.unsafe
 	public inline function new(proc:Ptr, nextPtr:Ptr) {
 		this.proc = proc;
 		this.nextPtr = nextPtr;

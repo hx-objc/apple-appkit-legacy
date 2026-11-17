@@ -36,6 +36,7 @@ import hxmc.unsafe.Ptr;
 	public var loadFileProc : Ptr;
 	public var getCwdProc : Ptr;
 	public var chdirProc : Ptr;
+	@:hxmc.unsafe
 	public inline function new(typeName:CString, structureLength:Int, version:Ptr, pathInFilesystemProc:Ptr, dupInternalRepProc:Ptr, freeInternalRepProc:Ptr, internalToNormalizedProc:Ptr, createInternalRepProc:Ptr, normalizePathProc:Ptr, filesystemPathTypeProc:Ptr, filesystemSeparatorProc:Ptr, statProc:Ptr, accessProc:Ptr, openFileChannelProc:Ptr, matchInDirectoryProc:Ptr, utimeProc:Ptr, linkProc:Ptr, listVolumesProc:Ptr, fileAttrStringsProc:Ptr, fileAttrsGetProc:Ptr, fileAttrsSetProc:Ptr, createDirectoryProc:Ptr, removeDirectoryProc:Ptr, deleteFileProc:Ptr, copyFileProc:Ptr, renameFileProc:Ptr, copyDirectoryProc:Ptr, lstatProc:Ptr, loadFileProc:Ptr, getCwdProc:Ptr, chdirProc:Ptr) {
 		this.typeName = typeName;
 		this.structureLength = structureLength;

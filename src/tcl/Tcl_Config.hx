@@ -6,6 +6,7 @@ import hxmc.unsafe.CString;
 @:hxmc.struct class Tcl_Config {
 	public var key : CString;
 	public var value : CString;
+	@:hxmc.unsafe
 	public inline function new(key:CString, value:CString) {
 		this.key = key;
 		this.value = value;
